@@ -1,0 +1,33 @@
+# Klucze podpisu – NIGDY nie wrzucaj ich do repozytorium
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+keystore.properties
+
+# Wyniki budowania
+build/
+*.apk
+*.aab
+*-classes.dex
+*-AndroidManifest.xml
+*-resources.arsc
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node / testy
+node_modules/
+test-results/
+playwright-report/
+
+# Edytory i systemy
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
