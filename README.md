@@ -15,10 +15,10 @@ oraz jako natywny plik APK na Androida.
 > wrapper is built with a pure-Python toolchain (no Android SDK required). Reviews and pull requests are welcome.
 
 <p>
-<img src="docs/screenshots/kalkulator.png" width="200" alt="Kalkulator">
-<img src="docs/screenshots/wykres-3d.png" width="200" alt="Wykres 3D">
-<img src="docs/screenshots/python.png" width="200" alt="Python">
-<img src="docs/screenshots/daltonizm.png" width="200" alt="Tryb dla daltonistów">
+<img src="docs/kalkulator.png" width="200" alt="Kalkulator">
+<img src="docs/wykres-3d.png" width="200" alt="Wykres 3D">
+<img src="docs/python.png" width="200" alt="Python">
+<img src="docs/daltonizm.png" width="200" alt="Tryb dla daltonistów">
 </p>
 
 ---
@@ -97,17 +97,15 @@ KalkuGraf/
 ├── icon-*.png, apple-touch-icon.png
 ├── docs/
 │   ├── INSTALACJA.md       # instrukcja instalacji i publikacji (Android, iPhone, Chromebook)
-│   └── screenshots/
+│   └── *.png               # zrzuty ekranu
 └── tools/                  # narzędzia dla twórców – NIE są potrzebne do działania aplikacji
     ├── lib-a.js, lib-b.js  # źródła biblioteki funkcji → łączone w lib.js
-    ├── apk/
-    │   ├── build_apk.py    # buduje APK bez Android SDK (DEX, binarny manifest, resources.arsc, podpis)
-    │   ├── dexasm.py       # minimalny asembler plików DEX (kod Javy opakowujący WebView)
-    │   └── check.py        # niezależny dekoder APK do weryfikacji wyniku
-    ├── python/
-    │   ├── pyshim.py       # moduły turtle / matplotlib.pyplot / kandinsky / casioplot / ion / ti_plotlib
-    │   └── pyworker.tpl.js # szablon workera
-    └── i18n/packs*.py      # dane tłumaczeń używane do wygenerowania lang-xx.js
+    ├── build_apk.py        # buduje APK bez Android SDK (DEX, binarny manifest, resources.arsc, podpis)
+    ├── dexasm.py           # minimalny asembler plików DEX (kod Javy opakowujący WebView)
+    ├── check.py            # niezależny dekoder APK do weryfikacji wyniku
+    ├── pyshim.py           # moduły turtle / matplotlib.pyplot / kandinsky / casioplot / ion / ti_plotlib
+    ├── pyworker.tpl.js     # szablon workera Pythona
+    └── packs1-4.py         # dane tłumaczeń używane do wygenerowania lang-xx.js
 ```
 
 ## Architektura
@@ -130,16 +128,16 @@ KalkuGraf/
 Wymagania: Python 3.8+, JDK (`keytool`, `jarsigner`). Android SDK **nie** jest potrzebny.
 
 ```bash
-# podpis kluczem testowym (tworzony automatycznie w tools/apk/debug.jks)
-python3 tools/apk/build_apk.py build/KalkuGraf.apk 1.4.0 4
+# podpis kluczem testowym (tworzony automatycznie w tools/debug.jks)
+python3 tools/build_apk.py build/KalkuGraf.apk 1.4.0 4
 
 # podpis własnym kluczem wydania (klucza NIE trzymaj w repozytorium)
 export KALKUGRAF_KEYSTORE=~/klucze/kalkugraf-release.jks
 export KALKUGRAF_KEY_PASS='twoje-hasło'
-python3 tools/apk/build_apk.py build/KalkuGraf.apk 1.4.0 4
+python3 tools/build_apk.py build/KalkuGraf.apk 1.4.0 4
 
 # weryfikacja
-python3 tools/apk/check.py build/KalkuGraf.apk
+python3 tools/check.py build/KalkuGraf.apk
 jarsigner -verify build/KalkuGraf.apk
 ```
 
