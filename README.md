@@ -1,7 +1,7 @@
 # KalkuGraf – graficzny kalkulator naukowy
 
-![wersja](https://img.shields.io/badge/wersja-1.4.0-blue)
-![platformy](https://img.shields.io/badge/platformy-Android%20%7C%20iOS%20%7C%20ChromeOS%20%7C%20WWW-green)
+![wersja](https://img.shields.io/badge/wersja-1.5.0-blue)
+![platformy](https://img.shields.io/badge/platformy-Android%20%7C%20iPhone%20%7C%20iPad%20%7C%20ChromeOS%20%7C%20WWW-green)
 ![licencja](https://img.shields.io/badge/licencja-MIT-lightgrey)
 ![reklamy](https://img.shields.io/badge/reklamy-brak-brightgreen)
 
@@ -75,10 +75,25 @@ python3 -m http.server 8000
 Po chwili aplikacja będzie dostępna pod `https://StaryG.github.io/KalkuGraf/` i można ją zainstalować:
 
 - **Android:** Chrome → menu ⋮ → *Zainstaluj aplikację* (albo plik APK z zakładki *Releases*),
-- **iPhone/iPad:** Safari → *Udostępnij* → *Do ekranu początkowego*,
+- **iPhone/iPad:** Safari → *Udostępnij* → *Do ekranu początkowego* (wszystkie wersje iPadOS i starsze iPady od iOS 10.3 – patrz niżej),
 - **Chromebook / komputer:** Chrome → ikona instalacji w pasku adresu.
 
 Szczegóły: [docs/INSTALACJA.md](docs/INSTALACJA.md).
+
+### Obsługiwane wersje iPada
+
+| System | Przykładowe iPady | Wersja aplikacji | Co działa |
+|---|---|---|---|
+| iPadOS 16.4 – 26 | iPad 5. gen. i nowsze, Air 3+, mini 5+, wszystkie Pro | główna | wszystko, także Python, powiadomienia, plakietka |
+| iPadOS 13 – 16.3 | iPad Air 2, mini 4 | główna lub zgodna* | wszystko oprócz Pythona i powiadomień |
+| iOS 12 | iPad Air (1), mini 2, mini 3 | zgodna | kalkulator, wykresy 2D/3D, PDF, offline; bez Pythona |
+| iOS 10.3 – 11 | iPad 4. gen. | zgodna | jak wyżej; offline od iOS 11.3 |
+| iOS 9 i starsze | iPad 2, 3, mini 1 | – | nieobsługiwane (brak CSS Grid) |
+
+\* `index.html` sprawdza na starcie, czy przeglądarka rozumie nowoczesną składnię JS; jeśli nie – przechodzi na
+`index-legacy.html` (ten sam kod przetłumaczony do ES5). Brakujące funkcje przeglądarki uzupełnia `polyfills.js`
+(m.in. Pointer Events z dotyku, `ResizeObserver`, `structuredClone`, tryb bez `BigInt`). Poniżej iOS/iPadOS 14
+zakładka *Systemy liczbowe* działa na słowach 8 i 16 bit.
 
 ## Struktura repozytorium
 
@@ -95,11 +110,16 @@ KalkuGraf/
 ├── manifest.webmanifest    # manifest PWA (ikony, skróty, tryb okna)
 ├── version.json            # aktualna wersja + opis zmian (sprawdzane przez przycisk „Aktualizacje”)
 ├── icon-*.png, apple-touch-icon.png
+├── polyfills.js            # uzupełnienia API dla starszego Safari (ES5, ładowane zawsze, nic nie zmienia na nowych systemach)
+├── index-legacy.html       # GENEROWANY: wersja zgodna dla starszych iPadów (kod w ES5)
+├── *.legacy.js, compat.css # GENEROWANE: lib/i18n/help w ES5 + zastępstwa CSS (flex gap)
+├── package.json            # skrypty dla twórców (npm run build) – nie jest potrzebny do działania
 ├── docs/
-│   ├── INSTALACJA.md       # instrukcja instalacji i publikacji (Android, iPhone, Chromebook)
+│   ├── INSTALACJA.md       # instrukcja instalacji i publikacji (Android, iPhone, iPad, Chromebook)
 │   └── *.png               # zrzuty ekranu
 └── tools/                  # narzędzia dla twórców – NIE są potrzebne do działania aplikacji
     ├── lib-a.js, lib-b.js  # źródła biblioteki funkcji → łączone w lib.js
+    ├── build_legacy.mjs    # tworzy wersję zgodną (TypeScript → ES5, kontrola parserem acorn)
     ├── build_apk.py        # buduje APK bez Android SDK (DEX, binarny manifest, resources.arsc, podpis)
     ├── dexasm.py           # minimalny asembler plików DEX (kod Javy opakowujący WebView)
     ├── check.py            # niezależny dekoder APK do weryfikacji wyniku
@@ -110,7 +130,8 @@ KalkuGraf/
 
 ## Architektura
 
-- **Bez frameworków i bez kroku budowania.** Całość to statyczne pliki – można je przejrzeć bezpośrednio.
+- **Bez frameworków.** Całość to statyczne pliki – można je przejrzeć bezpośrednio. Jedyny krok budowania
+  (`npm run build`) odtwarza `lib.js` i wersję zgodną dla starszych iPadów; wygenerowane pliki są w repozytorium.
 - **Silnik obliczeń** (`index.html`): własny tokenizer i parser (mnożenie domyślne, nazwy z kropką, listy i krotki
   z rozgłaszaniem), osobne biblioteki dla liczb rzeczywistych i zespolonych. Brak `eval()` dla wyrażeń użytkownika.
 - **Wykresy:** canvas 2D; krzywe uwikłane i nierówności metodą *marching squares*; 3D – algorytm malarza
@@ -129,12 +150,12 @@ Wymagania: Python 3.8+, JDK (`keytool`, `jarsigner`). Android SDK **nie** jest p
 
 ```bash
 # podpis kluczem testowym (tworzony automatycznie w tools/debug.jks)
-python3 tools/build_apk.py build/KalkuGraf.apk 1.4.0 4
+python3 tools/build_apk.py build/KalkuGraf.apk 1.5.0 5
 
 # podpis własnym kluczem wydania (klucza NIE trzymaj w repozytorium)
 export KALKUGRAF_KEYSTORE=~/klucze/kalkugraf-release.jks
 export KALKUGRAF_KEY_PASS='twoje-hasło'
-python3 tools/build_apk.py build/KalkuGraf.apk 1.4.0 4
+python3 tools/build_apk.py build/KalkuGraf.apk 1.5.0 5
 
 # weryfikacja
 python3 tools/check.py build/KalkuGraf.apk
@@ -148,9 +169,11 @@ Aplikacja z APK aktualizuje się tylko wtedy, gdy nowa wersja jest podpisana **t
 
 1. Zmień numer wersji w trzech miejscach: `APP_VERSION` w `index.html`, `VERSION` w `sw.js`, `version` w `version.json`
    (w `version.json` wpisz też krótki opis zmian).
-2. Dopisz zmiany do [CHANGELOG.md](CHANGELOG.md).
-3. Wypchnij zmiany na `main` – GitHub Pages opublikuje nową wersję, a użytkownicy dostaną ją przyciskiem *Aktualizacje*.
-4. Zbuduj APK z nowym `versionCode` i dodaj go do *Releases* z tagiem `v1.x.y`.
+2. Jeśli zmieniłeś `index.html`, `tools/lib-*.js`, `i18n.js` lub `help.js`, uruchom `npm install` (raz) i `npm run build`
+   – odświeży `lib.js` oraz pliki wersji zgodnej (`index-legacy.html`, `*.legacy.js`, `compat.css`).
+3. Dopisz zmiany do [CHANGELOG.md](CHANGELOG.md).
+4. Wypchnij zmiany na `main` – GitHub Pages opublikuje nową wersję, a użytkownicy dostaną ją przyciskiem *Aktualizacje*.
+5. Zbuduj APK z nowym `versionCode` i dodaj go do *Releases* z tagiem `v1.x.y`.
 
 ## Prywatność i uprawnienia
 
@@ -170,7 +193,7 @@ Sprawdzone: wyniki silnika obliczeń, poprawność plików PDF, tryb offline (se
 skórki, układy przycisków, tryby dostępności, mini kalkulator, poprawność struktury APK (`check.py`, `jarsigner -verify`).
 
 **Jeszcze nie sprawdzone na prawdziwych urządzeniach** – szczególnie mile widziane zgłoszenia z testów:
-instalacja APK na różnych wersjach Androida, Python (Pyodide) na telefonach, Safari na iPhonie/iPadzie,
+instalacja APK na różnych wersjach Androida, Python (Pyodide) na telefonach, Safari na iPhonie i iPadach (szczególnie starszych: iOS 10.3–15 – wersja zgodna była sprawdzana tylko w Chrome z symulacją starego API i parserem ES5),
 powiadomienia o zakończeniu programu Pythona, okno „zawsze na wierzchu” na Chromebooku.
 
 ## Znane ograniczenia

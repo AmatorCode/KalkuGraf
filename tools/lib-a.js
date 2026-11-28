@@ -102,7 +102,7 @@ def(X,'sq',x=>x*x,'sq(x)','square x²');def(X,'cube',x=>x*x*x,'cube(x)','cube x�
 def(X,'nthroot',(x,n)=>x<0&&abs(n)%2===1?-pow(-x,1/n):pow(x,1/n),'nthroot(x, n)','real n-th root');def(X,'isqrt',n=>{req(n>=0,'n ≥ 0');let r=floor(sqrt(n));while(r*r>n)r--;while((r+1)*(r+1)<=n)r++;return r},'isqrt(n)','integer square root');
 def(X,'logsumexp',(...a)=>{a=V(a);const m=max(...a);return m+log(a.reduce((s,v)=>s+exp(v-m),0))},'logsumexp(a, b, …)','log Σ eˣ (stable)',1);
 def(X,'sigmoid',x=>1/(1+exp(-x)),'sigmoid(x)','logistic 1/(1+e⁻ˣ)');def(X,'logit',p=>{req(p>0&&p<1,'p ∈ (0, 1)');return log(p/(1-p))},'logit(p)','log-odds');
-def(X,'powmod',(b,e,m)=>Number(modpowB(BigInt(b),BigInt(e),BigInt(m))),'powmod(b, e, m)','bᵉ mod m');
+def(X,'powmod',(b,e,m)=>powmodS(b,e,m),'powmod(b, e, m)','bᵉ mod m');
 def(X,'tetration',(a,n)=>{let r=1;for(let i=0;i<n;i++)r=a**r;return r},'tetration(a, n)','power tower ⁿa');
 def(X,'superroot2',x=>{req(x>0,'x > 0');return exp(lambertW(log(x)))},'superroot2(x)','solution of yʸ = x');
 
@@ -115,8 +115,8 @@ def(R,'signif',(x,n)=>x===0?0:+x.toPrecision(Math.max(1,min(100,n))),'signif(x, 
 def(R,'clamp',(x,a,b)=>min(max(x,a),b),'clamp(x, lo, hi)','limit to range');def(R,'fmod',(a,b)=>{req(b!==0,'b ≠ 0');return a%b},'fmod(a, b)','remainder (sign of a)');
 def(R,'rem',(a,b)=>{req(b!==0,'b ≠ 0');return a-b*round(a/b)},'rem(a, b)','IEEE remainder');def(R,'idiv',(a,b)=>{req(b!==0,'b ≠ 0');return floor(a/b)},'idiv(a, b)','floor division //');
 def(R,'copysign',(a,b)=>abs(a)*(Object.is(b,-0)||b<0?-1:1),'copysign(a, b)','|a| with sign of b');def(R,'fabs',abs,'fabs(x)','absolute value');
-def(R,'nextafter',(x,y)=>{if(x===y)return y;const b=new Float64Array([x]),u=new BigInt64Array(b.buffer);if(x===0){b[0]=Number.MIN_VALUE;return y>0?b[0]:-b[0]}u[0]+=((y>x)===(x>0))?1n:-1n;return b[0]},'nextafter(x, y)','next float toward y');
-def(R,'ulp',x=>{x=abs(x);if(!isFinite(x))return x;const b=new Float64Array([x]),u=new BigInt64Array(b.buffer);u[0]+=1n;return b[0]-x},'ulp(x)','unit in the last place');
+def(R,'nextafter',(x,y)=>{if(x===y)return y;if(x===0)return y>0?Number.MIN_VALUE:-Number.MIN_VALUE;return fbump(x,((y>x)===(x>0))?1:-1)},'nextafter(x, y)','next float toward y');
+def(R,'ulp',x=>{x=abs(x);if(!isFinite(x))return x;return fbump(x,1)-x},'ulp(x)','unit in the last place');
 def(R,'frexp_m',x=>{if(x===0)return 0;const e=floor(log2(abs(x)))+1;return x/2**e},'frexp_m(x)','mantissa m of x = m·2ᵉ');def(R,'frexp_e',x=>x===0?0:floor(log2(abs(x)))+1,'frexp_e(x)','exponent e of x = m·2ᵉ');def(R,'ldexp',(m,e)=>m*2**e,'ldexp(m, e)','m·2ᵉ');
 def(R,'pct',(x,p)=>x*p/100,'pct(x, p)','p percent of x');def(R,'pctof',(a,b)=>{req(b!==0,'b ≠ 0');return a/b*100},'pctof(a, b)','a as percent of b');def(R,'pctchange',(a,b)=>{req(a!==0,'a ≠ 0');return (b-a)/abs(a)*100},'pctchange(old, new)','percent change');def(R,'pctdiff',(a,b)=>abs(a-b)/((a+b)/2)*100,'pctdiff(a, b)','percent difference');
 def(R,'ratio',(a,b)=>{const g=gcdN(round(a*1e6),round(b*1e6));return a/b},'ratio(a, b)','a ÷ b');def(R,'recip',x=>1/x,'recip(x)','1/x');def(R,'neg',x=>-x,'neg(x)','−x');
@@ -134,9 +134,18 @@ def(R,'fma',(a,b,c)=>a*b+c,'fma(a, b, c)','a·b + c');def(R,'avg2',(a,b)=>(a+b)/
 /* ---------- teoria liczb ---------- */
 const N='nt';
 function gcdN(a,b){a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a}
-function modpowB(b,e,m){req(m>0n,'m > 0');let r=1n;b%=m;if(b<0n)b+=m;while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r}
+// BigInt bez literałów (starsze iPady z iOS < 14 nie znają tej składni); bez BigInt – dokładna arytmetyka na Number
+const HB=typeof BigInt==='function',BI=HB?BigInt:x=>Number(x),B0=BI(0),B1=BI(1);
+function BIs(x){if(!HB&&Math.abs(x)>2147483647)throw E('za duża liczba dla tego systemu (wymaga iOS/iPadOS 14+)');return BI(x)}
+function fbump(x,d){const b=new Float64Array([x]),u=new Uint32Array(b.buffer);if(d>0){u[0]=(u[0]+1)>>>0;if(u[0]===0)u[1]=(u[1]+1)>>>0}else{if(u[0]===0)u[1]=(u[1]-1)>>>0;u[0]=(u[0]-1)>>>0}return b[0]}
+function addmodN(a,b,m){return a>=m-b?a-(m-b):a+b}
+function mulmodN(a,b,m){let r=0;a%=m;while(b>0){if(b%2===1)r=addmodN(r,a,m);a=addmodN(a,a,m);b=Math.floor(b/2)}return r}
+function modpowN(b,e,m){let r=1%m;b%=m;if(b<0)b+=m;while(e>0){if(e%2===1)r=mulmodN(r,b,m);b=mulmodN(b,b,m);e=Math.floor(e/2)}return r}
+function powmodS(b,e,m){req(m>0,'m > 0');return HB?Number(modpowB(BigInt(b),BigInt(e),BigInt(m))):modpowN(b,e,m)}
+function modpowB(b,e,m){req(m>B0,'m > 0');let r=B1;b%=m;if(b<B0)b+=m;while(e>B0){if(e&B1)r=r*b%m;b=b*b%m;e>>=B1}return r}
 function isPrime(n){if(!isInt(n)||n<2)return false;for(const p of [2,3,5,7,11,13,17,19,23,29,31,37])if(n%p===0)return n===p;if(n<1369)return true;
- const N=BigInt(n);let d=N-1n,s=0;while(!(d&1n)){d>>=1n;s++}for(const a of [2n,3n,5n,7n,11n,13n,17n,19n,23n,29n,31n,37n]){let x=modpowB(a,d,N);if(x===1n||x===N-1n)continue;let ok=false;for(let r=1;r<s;r++){x=x*x%N;if(x===N-1n){ok=true;break}}if(!ok)return false}return true}
+ if(!HB){let d=n-1,s=0;while(d%2===0){d/=2;s++}for(const a of [2,3,5,7,11,13,17,19,23,29,31,37]){let x=modpowN(a,d,n);if(x===1||x===n-1)continue;let ok=false;for(let r=1;r<s;r++){x=mulmodN(x,x,n);if(x===n-1){ok=true;break}}if(!ok)return false}return true}
+ const N=BigInt(n),N1=N-B1;let d=N1,s=0;while(!(d&B1)){d>>=B1;s++}for(const a of [2,3,5,7,11,13,17,19,23,29,31,37]){let x=modpowB(BigInt(a),d,N);if(x===B1||x===N1)continue;let ok=false;for(let r=1;r<s;r++){x=x*x%N;if(x===N1){ok=true;break}}if(!ok)return false}return true}
 function factorize(n){req(isInt(n)&&abs(n)<=9007199254740991,'liczba całkowita');n=abs(n);const f=[];if(n<2)return f;for(const p of [2,3,5]){while(n%p===0){f.push(p);n/=p}}let i=7;const inc=[4,2,4,2,4,6,2,6];let k=0;
  while(i*i<=n){if(n%i===0){f.push(i);n/=i}else{i+=inc[k];k=(k+1)%8}if(i>1e7&&isPrime(n))break}if(n>1)f.push(n);return f}
 const fmap=n=>{const m=new Map();for(const p of factorize(n))m.set(p,(m.get(p)||0)+1);return m};
@@ -170,7 +179,7 @@ def(N,'crt',(r1,m1,r2,m2)=>{const [g,p]=egcd(m1,m2);req((r2-r1)%g===0,'brak rozw
 def(N,'jacobi',(a,n)=>{req(n>0&&n%2===1,'n nieparzyste > 0');a=((a%n)+n)%n;let t=1;while(a){while(a%2===0){a/=2;const r=n%8;if(r===3||r===5)t=-t}[a,n]=[n,a];if(a%4===3&&n%4===3)t=-t;a%=n}return n===1?t:0},'jacobi(a, n)','Jacobi symbol');al('legendresym','jacobi');
 def(N,'carmichael',n=>{let r=1;for(const [p,e] of fmap(n)){const l=p===2&&e>2?2**(e-2):(p-1)*p**(e-1);r=r/gcdN(r,l)*l}return r},'carmichael(n)','Carmichael λ(n)');
 def(N,'multorder',(a,n)=>{req(gcdN(a,n)===1,'NWD(a, n) = 1');let k=1,x=a%n;while(x!==1){x=x*a%n;k++;if(k>1e7)break}return k},'multorder(a, n)','multiplicative order of a mod n');
-def(N,'primroot',n=>{const t=fmap(n).size?[...fmap(n)]:[];const ph=LIB.totient.f(n),fs=[...fmap(ph).keys()];for(let g=2;g<n;g++){if(gcdN(g,n)!==1)continue;if(fs.every(p=>Number(modpowB(BigInt(g),BigInt(ph/p),BigInt(n)))!==1))return g}throw E('brak pierwiastka pierwotnego')},'primroot(n)','smallest primitive root mod n');
+def(N,'primroot',n=>{const t=fmap(n).size?[...fmap(n)]:[];const ph=LIB.totient.f(n),fs=[...fmap(ph).keys()];for(let g=2;g<n;g++){if(gcdN(g,n)!==1)continue;if(fs.every(p=>powmodS(g,ph/p,n)!==1))return g}throw E('brak pierwiastka pierwotnego')},'primroot(n)','smallest primitive root mod n');
 def(N,'collatz',n=>{req(isInt(n)&&n>0,'n > 0');let k=0;while(n!==1){n=n%2?3*n+1:n/2;k++}return k},'collatz(n)','Collatz steps to 1');
 def(N,'gcdx',(a,b)=>egcd(a,b)[1],'gcdx(a, b)','Bézout coefficient x');def(N,'coprime',(a,b)=>+(gcdN(a,b)===1),'coprime(a, b)','1 if gcd = 1');
 def(N,'twinprime',n=>+(isPrime(n)&&(isPrime(n-2)||isPrime(n+2))),'istwinprime(n)','1 if twin prime');al('istwinprime','twinprime');

@@ -2,6 +2,8 @@
 (function(G){
 'use strict';
 const LIB=G.LIB,ARR=G.LIBARR,{def,al,req,E}=G.LIBDEF,H=G.LIBHELP,M=G.LIBMATH;
+const HB=typeof BigInt==='function',BI=HB?BigInt:x=>Number(x),B1=BI(1);
+function BIs(x){if(!HB&&Math.abs(x)>2147483647)throw E('za duża liczba dla tego systemu (wymaga iOS/iPadOS 14+)');return BI(x)}
 const {PI,abs,sqrt,exp,log,sin,cos,tan,atan,atan2,floor,ceil,round,pow,min,max,sign,hypot,log10,log2,trunc,sinh,cosh,tanh,asin,acos}=Math;
 const V=H.V,isInt=Number.isInteger;
 const C0=299792458,HP=6.62607015e-34,GN=6.67430e-11,G0=9.80665,KB=1.380649e-23,NA=6.02214076e23,QE=1.602176634e-19,EPS0=8.8541878128e-12,RG=8.314462618,SB=5.670374419e-8,ME=9.1093837015e-31;
@@ -93,10 +95,10 @@ dt('moonphase',(y,m,d)=>{const p=((jdn(y,m,d)-2451550.1)/29.530588853)%1;return 
 /* ---------- bity ---------- */
 const B='bit';const bb=(n,fn,a,d)=>def(B,n,fn,a,d);
 const I32=x=>{req(isInt(x),'liczby całkowite');return x|0};
-bb('band',(a,b)=>Number(BigInt(a)&BigInt(b)),'band(a, b)','bitwise AND');bb('bor',(a,b)=>Number(BigInt(a)|BigInt(b)),'bor(a, b)','bitwise OR');bb('bxor',(a,b)=>Number(BigInt(a)^BigInt(b)),'bxor(a, b)','bitwise XOR');bb('bnot',a=>Number(~BigInt(a)),'bnot(a)','bitwise NOT (−a−1)');
-bb('shl',(a,n)=>Number(BigInt(a)<<BigInt(n)),'shl(a, n)','shift left a << n');bb('shr',(a,n)=>Number(BigInt(a)>>BigInt(n)),'shr(a, n)','shift right a >> n');bb('rotl32',(a,n)=>((I32(a)<<n)|(I32(a)>>>(32-n)))>>>0,'rotl32(a, n)','rotate left (32-bit)');bb('rotr32',(a,n)=>((I32(a)>>>n)|(I32(a)<<(32-n)))>>>0,'rotr32(a, n)','rotate right (32-bit)');
-bb('popcount',a=>[...BigInt(a<0?-a:a).toString(2)].filter(c_=>c_==='1').length,'popcount(n)','number of 1 bits');al('bit_count','popcount');bb('bitlength',a=>a===0?0:BigInt(abs(a)).toString(2).length,'bitlength(n)','bits needed (int.bit_length)');al('bit_length','bitlength');
-bb('parity',a=>LIB.popcount.f(a)%2,'parity(n)','parity of 1 bits');bb('getbit',(a,k)=>Number((BigInt(a)>>BigInt(k))&1n),'getbit(n, k)','bit k');bb('setbit',(a,k)=>Number(BigInt(a)|(1n<<BigInt(k))),'setbit(n, k)','set bit k');bb('clearbit',(a,k)=>Number(BigInt(a)&~(1n<<BigInt(k))),'clearbit(n, k)','clear bit k');bb('togglebit',(a,k)=>Number(BigInt(a)^(1n<<BigInt(k))),'togglebit(n, k)','toggle bit k');
+bb('band',(a,b)=>Number(BIs(a)&BIs(b)),'band(a, b)','bitwise AND');bb('bor',(a,b)=>Number(BIs(a)|BIs(b)),'bor(a, b)','bitwise OR');bb('bxor',(a,b)=>Number(BIs(a)^BIs(b)),'bxor(a, b)','bitwise XOR');bb('bnot',a=>Number(~BIs(a)),'bnot(a)','bitwise NOT (−a−1)');
+bb('shl',(a,n)=>HB?Number(BI(a)<<BI(n)):a*2**n,'shl(a, n)','shift left a << n');bb('shr',(a,n)=>HB?Number(BI(a)>>BI(n)):Math.floor(a/2**n),'shr(a, n)','shift right a >> n');bb('rotl32',(a,n)=>((I32(a)<<n)|(I32(a)>>>(32-n)))>>>0,'rotl32(a, n)','rotate left (32-bit)');bb('rotr32',(a,n)=>((I32(a)>>>n)|(I32(a)<<(32-n)))>>>0,'rotr32(a, n)','rotate right (32-bit)');
+bb('popcount',a=>[...BI(a<0?-a:a).toString(2)].filter(c_=>c_==='1').length,'popcount(n)','number of 1 bits');al('bit_count','popcount');bb('bitlength',a=>a===0?0:BI(abs(a)).toString(2).length,'bitlength(n)','bits needed (int.bit_length)');al('bit_length','bitlength');
+bb('parity',a=>LIB.popcount.f(a)%2,'parity(n)','parity of 1 bits');bb('getbit',(a,k)=>Number((BIs(a)>>BIs(k))&B1),'getbit(n, k)','bit k');bb('setbit',(a,k)=>Number(BIs(a)|(B1<<BIs(k))),'setbit(n, k)','set bit k');bb('clearbit',(a,k)=>Number(BIs(a)&~(B1<<BIs(k))),'clearbit(n, k)','clear bit k');bb('togglebit',(a,k)=>Number(BIs(a)^(B1<<BIs(k))),'togglebit(n, k)','toggle bit k');
 bb('gray',a=>a^(a>>1),'gray(n)','Gray code');bb('ungray',a=>{let r=a;while(a>>=1)r^=a;return r},'ungray(g)','inverse Gray code');bb('ctz',a=>{req(a!==0,'n ≠ 0');let k=0;while(!((a>>k)&1))k++;return k},'ctz(n)','trailing zero bits');bb('clz32',a=>Math.clz32(a),'clz32(n)','leading zeros (32-bit)');
 bb('lowbit',a=>a&-a,'lowbit(n)','lowest set bit value');bb('ispow2',a=>+(a>0&&(a&(a-1))===0),'ispow2(n)','1 if power of 2');bb('nextpow2',a=>2**ceil(log2(a)),'nextpow2(n)','next power of 2 ≥ n');bb('twos',(a,w=8)=>a<0?2**w+a:a,'twos(n[, bits])',"two's complement value");
 bb('bin',a=>(a<0?'-':'')+'0b'+abs(trunc(a)).toString(2),'bin(n)','binary text (Python bin)');bb('oct',a=>(a<0?'-':'')+'0o'+abs(trunc(a)).toString(8),'oct(n)','octal text');bb('hex',a=>(a<0?'-':'')+'0x'+abs(trunc(a)).toString(16),'hex(n)','hex text');

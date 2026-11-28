@@ -126,6 +126,19 @@ pl:`<h2>Instrukcja obsługi</h2>
 <ol><li>Otwórz adres aplikacji w <b>Safari</b> (np. Twoją stronę na GitHub Pages).</li><li>Dotknij <b>Udostępnij</b> (kwadrat ze strzałką) → <b>Do ekranu początkowego</b> → <b>Dodaj</b>.</li><li>Uruchamiaj KalkuGraf ikoną z ekranu początkowego: działa na pełnym ekranie i offline.</li></ol>
 <p><b>Zapisz PDF</b> otwiera arkusz udostępniania: wybierz „Zachowaj w Plikach”, iCloud Drive, Mail albo inną aplikację. Wibracja klawiszy nie działa na iPhonie (iOS na to nie pozwala). Python wymaga iOS 16.4 lub nowszego.</p>
 <p>Zalecany jest iOS 16.4 lub nowszy. Rób co jakiś czas <b>kopię zapasową</b> w zakładce Raport, bo dane są zapisane tylko w telefonie.</p></details>
+<details><summary>iPad – wszystkie wersje systemu</summary>
+<p>KalkuGraf sam rozpoznaje wersję systemu. Na starszych iPadach automatycznie otwiera się <b>wersja zgodna</b> (ten sam kalkulator, kod przetłumaczony dla starszego Safari) – nic nie trzeba wybierać.</p>
+<table><tr><th>System</th><th>Przykładowe iPady</th><th>Co działa</th></tr>
+<tr><td>iPadOS 16.4 – 26</td><td>iPad 5. gen. i nowsze, Air 3+, mini 5+, wszystkie iPady Pro</td><td>wszystko, także Python, powiadomienia i plakietka</td></tr>
+<tr><td>iPadOS 13 – 16.3</td><td>iPad Air 2, mini 4 (do iPadOS 15) oraz nowsze iPady przed aktualizacją</td><td>wszystko oprócz Pythona i powiadomień</td></tr>
+<tr><td>iOS 12</td><td>iPad Air (1), mini 2, mini 3</td><td>kalkulator, wykresy 2D/3D, raporty PDF, praca offline; bez Pythona</td></tr>
+<tr><td>iOS 10.3 – 11</td><td>iPad 4. gen.</td><td>jak wyżej; praca offline od iOS 11.3</td></tr>
+<tr><td>iOS 9 i starsze</td><td>iPad 2, 3, mini 1</td><td>nieobsługiwane (Safari nie ma potrzebnego układu CSS Grid)</td></tr></table>
+<p>Poniżej iOS/iPadOS 14 zakładka Systemy liczbowe działa na słowach 8 i 16 bit (brak BigInt w starszym Safari).</p>
+<ul><li><b>Instalacja:</b> Safari → <b>Udostępnij</b> (kwadrat ze strzałką, u góry ekranu) → <b>Do ekranu początkowego</b>. W iPadOS 26 zostaw włączone „Otwórz jako aplikację internetową”.</li>
+<li><b>Wielozadaniowość:</b> aplikacja dopasowuje się do Split View, Slide Over i okien Stage Managera – w wąskim oknie wygląda jak na telefonie, w szerokim pokazuje dodatkowy panel.</li>
+<li><b>Klawiatura:</b> skróty działają z klawiszem <span class="kbd">Option ⌥</span> zamiast Alt (np. ⌥1…⌥0 zakładki, ⌥M mini kalkulator). Gładzik i Apple Pencil obsługują wykresy jak palec.</li>
+<li>Gdyby wersja zgodna otworzyła się niepotrzebnie, dopisz do adresu <code>?modern</code>.</li></ul></details>
 <details><summary>Klawiatura fizyczna</summary>
 <p>Pisz wyrażenie bezpośrednio. <b>Enter</b> liczy wynik, <b>Esc</b> czyści, strzałki przesuwają kursor. W edytorze Pythona <b>Tab</b> wstawia 4 spacje.</p></details>
 <details><summary>Prywatność</summary>
@@ -208,6 +221,19 @@ en:`<h2>User guide</h2>
 <details><summary>Installing on iPhone and iPad</summary>
 <ol><li>Open the app's address in <b>Safari</b>.</li><li>Tap <b>Share</b> → <b>Add to Home Screen</b> → <b>Add</b>.</li><li>Start KalkuGraf from the home-screen icon: full screen and offline.</li></ol>
 <p><b>Save PDF</b> opens the share sheet: choose “Save to Files”, iCloud Drive, Mail or another app. Key vibration is not available on iPhone. Python needs iOS 16.4 or later. Make a <b>Backup</b> in the Report tab from time to time.</p></details>
+<details><summary>iPad – every system version</summary>
+<p>KalkuGraf detects the system version itself. Older iPads automatically get the <b>compatible version</b> (the same calculator, code translated for older Safari) – nothing to choose.</p>
+<table><tr><th>System</th><th>Example iPads</th><th>What works</th></tr>
+<tr><td>iPadOS 16.4 – 26</td><td>iPad 5th gen and later, Air 3+, mini 5+, all iPad Pro</td><td>everything, including Python, notifications and badge</td></tr>
+<tr><td>iPadOS 13 – 16.3</td><td>iPad Air 2, mini 4 (up to iPadOS 15) and newer iPads not yet updated</td><td>everything except Python and notifications</td></tr>
+<tr><td>iOS 12</td><td>iPad Air (1), mini 2, mini 3</td><td>calculator, 2D/3D graphs, PDF reports, offline; no Python</td></tr>
+<tr><td>iOS 10.3 – 11</td><td>iPad 4th gen</td><td>as above; offline from iOS 11.3</td></tr>
+<tr><td>iOS 9 and older</td><td>iPad 2, 3, mini 1</td><td>not supported (Safari lacks the required CSS Grid layout)</td></tr></table>
+<p>Below iOS/iPadOS 14 the Number bases tab works with 8 and 16-bit words (older Safari has no BigInt).</p>
+<ul><li><b>Install:</b> Safari → <b>Share</b> (square with arrow, top of the screen) → <b>Add to Home Screen</b>. On iPadOS 26 keep “Open as Web App” switched on.</li>
+<li><b>Multitasking:</b> the app adapts to Split View, Slide Over and Stage Manager windows – phone layout in a narrow window, extra panel in a wide one.</li>
+<li><b>Keyboard:</b> shortcuts use <span class="kbd">Option ⌥</span> instead of Alt (e.g. ⌥1…⌥0 tabs, ⌥M mini calculator). Trackpad and Apple Pencil work on graphs like a finger.</li>
+<li>If the compatible version opens when it should not, add <code>?modern</code> to the address.</li></ul></details>
 <details><summary>Privacy</summary><p>No ads or tracking. History, scripts and settings are stored only in this device's browser storage. Data leaves the phone only when you share it yourself.</p></details>`};
 window.PYEX=[
 ['main.py',`# Hello! Run me with the Run button.

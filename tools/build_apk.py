@@ -275,7 +275,7 @@ def arsc():
 ARSC = arsc()
 
 # ---------------- pakowanie i podpis ----------------
-ASSETS = ['index.html', 'lib.js', 'i18n.js', 'help.js', 'pyworker-src.js', 'manifest.webmanifest', 'version.json', 'icon-192.png']
+ASSETS = ['index.html', 'polyfills.js', 'compat.css', 'lib.js', 'i18n.js', 'help.js', 'pyworker-src.js', 'manifest.webmanifest', 'version.json', 'icon-192.png']
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 tmp = OUT + '.unsigned'
 with zipfile.ZipFile(tmp, 'w') as z:

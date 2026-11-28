@@ -2,6 +2,19 @@
 
 Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), numeracja [SemVer](https://semver.org/lang/pl/).
 
+## [1.5.0] – 2026-11-28
+### Dodane
+- Obsługa wszystkich wersji iPadOS (13–26) oraz starszych iPadów z iOS 10.3–12: automatyczne przejście na
+  wersję zgodną (`index-legacy.html`, kod w ES5) i `polyfills.js` (Pointer Events z dotyku, ResizeObserver,
+  structuredClone, schowek, matchMedia, tryb bez BigInt).
+- Zastępcze style dla starszego Safari: `clamp()`, `min()`, `dvh`, `color-mix()`, `inset`, flex `gap`, prefiksy `-webkit-`.
+- Pomoc: rozdział „iPad – wszystkie wersje systemu” (PL/EN), instrukcja instalacji na iPadzie.
+- Narzędzie `tools/build_legacy.mjs` i `package.json` ze skryptami `npm run build`.
+### Zmienione
+- Biblioteka funkcji bez literałów BigInt; `isprime`, `powmod`, `primroot` liczą dokładnie także bez BigInt,
+  `nextafter`/`ulp` nie wymagają już BigInt64Array.
+- Przyciski rozmiaru okna ukryte na iPadzie (Safari ich nie obsługuje).
+
 ## [1.4.0] – 2026-11-27
 ### Dodane
 - Wykresy 3D: powierzchnie `z=f(x,y)`, krzywe i powierzchnie parametryczne, obrót, zoom, punkt, ekstrema, objętość.

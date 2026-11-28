@@ -34,7 +34,11 @@ Zamiast GitHub możesz użyć **Netlify Drop** (app.netlify.com/drop). Przeciąg
 2. Dotknij **Udostępnij** (kwadrat ze strzałką) → **Do ekranu początkowego** → **Dodaj**.
 3. KalkuGraf pojawi się na ekranie początkowym, działa offline i sam się aktualizuje.
 
-Zalecany jest iOS 16.4 lub nowszy. Na iPhonie „Zapisz PDF” otwiera arkusz udostępniania („Zachowaj w Plikach”, iCloud Drive, Mail).
+Na iPadzie przycisk **Udostępnij** jest u góry ekranu, obok paska adresu. W iPadOS 26 zostaw włączone „Otwórz jako aplikację internetową”.
+
+Działa na każdej wersji iPadOS (13–26) i na starszych iPadach od iOS 10.3 – starsze Safari automatycznie dostaje wersję zgodną.
+Python wymaga iOS/iPadOS 16.4 lub nowszego, praca offline – iOS 11.3 lub nowszego. iPad 2, 3 i mini 1 (iOS 9) nie są obsługiwane.
+„Zapisz PDF” otwiera arkusz udostępniania („Zachowaj w Plikach”, iCloud Drive, Mail).
 
 ## Chromebook
 

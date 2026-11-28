@@ -1,8 +1,8 @@
 // Service worker: praca offline + aktualizacje.
 // Przy każdym wydaniu zmień VERSION (tak samo jak w index.html i version.json).
-const VERSION = '1.4.0';
+const VERSION = '1.5.0';
 const CACHE = 'kalkugraf-' + VERSION;
-const FILES = ['./', './index.html', './lib.js', './i18n.js', './help.js', './pyworker.js', './pyworker-src.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png',
+const FILES = ['./', './index.html', './polyfills.js', './compat.css', './lib.js', './i18n.js', './help.js', './pyworker.js', './pyworker-src.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png',
   './lang-af.js', './lang-am.js', './lang-ar.js', './lang-as.js', './lang-az.js', './lang-be.js', './lang-bg.js', './lang-bn.js', './lang-bs.js', './lang-ca.js', './lang-cs.js', './lang-da.js', './lang-de.js', './lang-el.js', './lang-es.js', './lang-et.js', './lang-eu.js', './lang-fa.js', './lang-fi.js', './lang-fil.js', './lang-fr.js', './lang-gl.js', './lang-gu.js', './lang-he.js', './lang-hi.js', './lang-hr.js', './lang-hu.js', './lang-hy.js', './lang-id.js', './lang-is.js', './lang-it.js', './lang-ja.js', './lang-ka.js', './lang-kk.js', './lang-km.js', './lang-kn.js', './lang-ko.js', './lang-ky.js', './lang-lo.js', './lang-lt.js', './lang-lv.js', './lang-mk.js', './lang-ml.js', './lang-mn.js', './lang-mr.js', './lang-ms.js', './lang-my.js', './lang-nb.js', './lang-ne.js', './lang-nl.js', './lang-or.js', './lang-pa.js', './lang-pt-BR.js', './lang-pt-PT.js', './lang-ro.js', './lang-ru.js', './lang-si.js', './lang-sk.js', './lang-sl.js', './lang-sq.js', './lang-sr-Latn.js', './lang-sr.js', './lang-sv.js', './lang-sw.js', './lang-ta.js', './lang-te.js', './lang-th.js', './lang-tr.js', './lang-uk.js', './lang-ur.js', './lang-uz.js', './lang-vi.js', './lang-zh-CN.js', './lang-zh-TW.js', './lang-zu.js'];
 const PYCACHE = 'kalkugraf-pyodide-0.29.3';
 

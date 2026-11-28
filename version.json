@@ -1,4 +1,4 @@
 {
-  "version": "1.4.0",
-  "notes": "Wykresy 3D, krzywe uwikłane i nierówności 2D, 18 skórek i skórki losowe, 7 układów przycisków, wersja na Chromebooka (pełny ekran i okno), kolory dla daltonistów i osób słabo widzących, mini kalkulator i praca w tle."
+  "version": "1.5.0",
+  "notes": "Obsługa wszystkich wersji iPadOS oraz starszych iPadów (iOS 10.3–12) dzięki automatycznej wersji zgodnej; poprawki dla Safari."
 }
