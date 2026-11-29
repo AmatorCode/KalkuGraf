@@ -1,0 +1,179 @@
+# Automatyczne budowanie KalkuGraf:
+#  - każdy push i pull request: sprawdzenie plików + zbudowanie APK (do pobrania w zakładce Actions → Artifacts)
+#  - tag v*  albo  „Run workflow” z zaznaczonym „Opublikuj wydanie”: nowe wydanie w Releases z gotowym APK
+#
+# Podpis APK: dodaj w Settings → Secrets and variables → Actions dwa sekrety:
+#   KALKUGRAF_KEYSTORE_B64  – plik .jks zakodowany w base64
+#   KALKUGRAF_KEY_PASS      – hasło do klucza
+# Bez nich APK jest podpisany kluczem testowym (działa, ale nie zaktualizuje wersji podpisanej Twoim kluczem).
+name: Budowanie APK
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Opublikuj wydanie w Releases (wersja z version.json)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Sprawdzenie plików
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalacja narzędzi (TypeScript, acorn)
+        run: npm install --no-audit --no-fund --no-package-lock
+
+      - name: Odtworzenie plików generowanych
+        run: npm run build
+
+      - name: Czy pliki generowane są aktualne
+        run: |
+          if ! git diff --quiet; then
+            echo "::error::Pliki generowane są nieaktualne. Uruchom 'npm run build' i dodaj zmiany do commita."
+            git diff --stat
+            exit 1
+          fi
+
+      - name: Spójność numeru wersji
+        run: |
+          V_JSON=$(node -p "require('./version.json').version")
+          V_PKG=$(node -p "require('./package.json').version")
+          V_APP=$(grep -o "APP_VERSION='[^']*'" index.html | cut -d"'" -f2)
+          V_SW=$(grep -o "VERSION = '[^']*'" sw.js | cut -d"'" -f2)
+          echo "version.json=$V_JSON package.json=$V_PKG index.html=$V_APP sw.js=$V_SW"
+          if [ "$V_JSON" != "$V_PKG" ] || [ "$V_JSON" != "$V_APP" ] || [ "$V_JSON" != "$V_SW" ]; then
+            echo "::error::Numer wersji różni się między plikami (version.json, package.json, index.html, sw.js)."
+            exit 1
+          fi
+
+      - name: Składnia plików JS
+        run: |
+          for f in sw.js pyworker.js lang-*.js; do node --check "$f" || exit 1; done
+          echo "OK"
+
+  apk:
+    name: Budowanie APK
+    needs: check
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Numer wersji
+        id: v
+        run: |
+          VER=$(python3 -c "import json;print(json.load(open('version.json'))['version'])")
+          if [[ "$GITHUB_REF" == refs/tags/v* && "${GITHUB_REF_NAME#v}" != "$VER" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME nie zgadza się z version.json ($VER)."
+            exit 1
+          fi
+          IFS=. read -r MA MI PA <<< "$VER"
+          CODE=$((MA * 10000 + MI * 100 + PA))
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "Wersja $VER (versionCode $CODE)"
+
+      - name: Klucz podpisu
+        env:
+          KS_B64: ${{ secrets.KALKUGRAF_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KALKUGRAF_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "Podpis: klucz wydania"
+          else
+            echo "::warning::Brak sekretu KALKUGRAF_KEYSTORE_B64 – APK zostanie podpisany kluczem testowym."
+          fi
+
+      - name: Budowanie APK
+        env:
+          KALKUGRAF_KEY_PASS: ${{ secrets.KALKUGRAF_KEY_PASS }}
+        run: python3 tools/build_apk.py build/KalkuGraf.apk "${{ steps.v.outputs.version }}" "${{ steps.v.outputs.code }}"
+
+      - name: Weryfikacja APK
+        run: |
+          python3 tools/check.py build/KalkuGraf.apk
+          jarsigner -verify build/KalkuGraf.apk | grep -q "jar verified"
+          rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Paczka wersji WWW
+        run: |
+          mkdir -p build/www
+          git ls-files | grep -v -E '^(tools/|docs/|\.github/|package\.json|\.gitignore|CONTRIBUTING|SECURITY|CHANGELOG)' \
+            | xargs -I{} cp --parents {} build/www/
+          (cd build/www && zip -qr ../KalkuGraf-www.zip .)
+          ls -la build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KalkuGraf-${{ steps.v.outputs.version }}
+          path: |
+            build/KalkuGraf.apk
+            build/KalkuGraf-www.zip
+          retention-days: 30
+
+  release:
+    name: Wydanie w Releases
+    needs: apk
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: KalkuGraf-${{ needs.apk.outputs.version }}
+          path: build
+
+      - name: Opis zmian z CHANGELOG.md
+        run: |
+          VER="${{ needs.apk.outputs.version }}"
+          awk -v v="$VER" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+          cat >> notes.md <<'EOF'
+
+          ---
+          **Instalacja**
+          - **Android:** pobierz `KalkuGraf.apk` poniżej, otwórz plik i zezwól na instalację z tego źródła.
+          - **iPhone / iPad / Chromebook / komputer:** otwórz https://staryg.github.io/KalkuGraf/ i dodaj aplikację do ekranu początkowego (Safari) albo zainstaluj z paska adresu (Chrome).
+          - **Własny serwer:** rozpakuj `KalkuGraf-www.zip` i wgraj zawartość na dowolny hosting HTTPS.
+          EOF
+          cat notes.md
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ needs.apk.outputs.version }}
+          name: KalkuGraf ${{ needs.apk.outputs.version }}
+          body_path: notes.md
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          files: |
+            build/KalkuGraf.apk
+            build/KalkuGraf-www.zip

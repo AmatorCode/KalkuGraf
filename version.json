@@ -1,4 +1,4 @@
 {
-  "version": "1.5.0",
-  "notes": "Obsługa wszystkich wersji iPadOS oraz starszych iPadów (iOS 10.3–12) dzięki automatycznej wersji zgodnej; poprawki dla Safari."
+  "version": "1.5.1",
+  "notes": "Wynik zawsze mieści się w wyświetlaczu (automatyczne zmniejszanie czcionki); automatyczne budowanie APK i wydania na GitHubie."
 }

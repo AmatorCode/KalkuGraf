@@ -677,7 +677,7 @@ var __values = (this && this.__values) || function(o) {
     var _this = this;
     {
         'use strict';
-        var APP_VERSION_1 = '1.5.0';
+        var APP_VERSION_1 = '1.5.1';
         var $_1 = function (s, r) {
             if (r === void 0) { r = document; }
             return r.querySelector(s);
@@ -5326,6 +5326,27 @@ var __values = (this && this.__values) || function(o) {
         applyA11();
         if (S_1.mini.on)
             setTimeout(function () { return miniShow(1); }, 0);
+        (function () {
+            var r = $_1('#res');
+            if (!r)
+                return;
+            var busy = false;
+            var fit = function () {
+                if (busy)
+                    return;
+                busy = true;
+                r.style.fontSize = '';
+                var fs = parseFloat(getComputedStyle(r).fontSize), n = 0;
+                while (r.scrollWidth > r.clientWidth + 1 && fs > 16 && n++ < 40) {
+                    fs -= 1;
+                    r.style.fontSize = fs + 'px';
+                }
+                busy = false;
+            };
+            new MutationObserver(fit).observe(r, { childList: true, characterData: true, subtree: true });
+            addEventListener('resize', fit);
+            fit();
+        })();
         var RE_L_1 = (function () { try {
             return new RegExp('\\p{L}', 'u');
         }

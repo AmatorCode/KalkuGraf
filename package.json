@@ -1,6 +1,6 @@
 {
   "name": "kalkugraf",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "description": "Graficzny kalkulator naukowy – PWA bez reklam (Android, iPhone, iPad, Chromebook)",
   "license": "MIT",
@@ -12,7 +12,7 @@
     "apk": "python3 tools/build_apk.py build/KalkuGraf.apk"
   },
   "devDependencies": {
-    "acorn": "^8.14.0",
-    "typescript": ">=5.0"
+    "acorn": "8.18.0",
+    "typescript": "6.0.3"
   }
 }

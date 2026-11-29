@@ -2,6 +2,16 @@
 
 Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), numeracja [SemVer](https://semver.org/lang/pl/).
 
+## [Unreleased]
+
+## [1.5.1] – 2026-11-29
+### Dodane
+- Automatyczne budowanie APK w GitHub Actions: każda zmiana jest sprawdzana, a wydania z gotowym `KalkuGraf.apk`
+  i paczką WWW pojawiają się w Releases.
+- Nowe zrzuty ekranu i instrukcja instalacji w README, szablony zgłoszeń błędów i propozycji.
+### Poprawione
+- Długi wynik nie wychodzi już poza wyświetlacz – czcionka zmniejsza się automatycznie.
+
 ## [1.5.0] – 2026-11-28
 ### Dodane
 - Obsługa wszystkich wersji iPadOS (13–26) oraz starszych iPadów z iOS 10.3–12: automatyczne przejście na

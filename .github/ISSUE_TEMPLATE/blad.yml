@@ -1,0 +1,55 @@
+name: Błąd
+description: Coś nie działa albo działa inaczej, niż powinno
+labels: [błąd]
+body:
+  - type: input
+    id: wersja
+    attributes:
+      label: Wersja aplikacji
+      description: Ustawienia → Wersja
+      placeholder: np. 1.5.1
+    validations:
+      required: true
+  - type: dropdown
+    id: instalacja
+    attributes:
+      label: Jak korzystasz z aplikacji
+      options:
+        - Android – plik APK
+        - Android – Chrome / zainstalowana strona
+        - iPhone – Safari / ekran początkowy
+        - iPad – Safari / ekran początkowy
+        - Chromebook
+        - Komputer (Windows / macOS / Linux)
+        - Inne
+    validations:
+      required: true
+  - type: input
+    id: urzadzenie
+    attributes:
+      label: Urządzenie i system
+      placeholder: np. Samsung Galaxy A54, Android 14 / iPad Air 2, iPadOS 15.8
+    validations:
+      required: true
+  - type: textarea
+    id: kroki
+    attributes:
+      label: Kroki prowadzące do błędu
+      placeholder: |
+        1. Otwórz zakładkę Wykresy
+        2. Wpisz …
+        3. Dotknij …
+    validations:
+      required: true
+  - type: textarea
+    id: oczekiwane
+    attributes:
+      label: Co powinno się stać, a co się stało
+      description: Przy błędnym wyniku podaj dokładne wyrażenie, tryb kątów i poprawną wartość (ze źródłem).
+    validations:
+      required: true
+  - type: textarea
+    id: zrzuty
+    attributes:
+      label: Zrzuty ekranu lub raport PDF
+      description: Przeciągnij pliki tutaj.

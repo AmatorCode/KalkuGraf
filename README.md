@@ -1,43 +1,99 @@
 # KalkuGraf – graficzny kalkulator naukowy
 
-![wersja](https://img.shields.io/badge/wersja-1.5.0-blue)
+[![Budowanie APK](https://github.com/StaryG/KalkuGraf/actions/workflows/build.yml/badge.svg)](https://github.com/StaryG/KalkuGraf/actions/workflows/build.yml)
+[![Najnowsze wydanie](https://img.shields.io/github/v/release/StaryG/KalkuGraf?label=wydanie)](https://github.com/StaryG/KalkuGraf/releases/latest)
 ![platformy](https://img.shields.io/badge/platformy-Android%20%7C%20iPhone%20%7C%20iPad%20%7C%20ChromeOS%20%7C%20WWW-green)
 ![licencja](https://img.shields.io/badge/licencja-MIT-lightgrey)
 ![reklamy](https://img.shields.io/badge/reklamy-brak-brightgreen)
 
 Darmowy, otwarty kalkulator naukowy z wykresami 2D/3D, Pythonem, macierzami, statystyką i raportami PDF.
-Bez reklam, bez śledzenia, bez kont. Działa offline jako aplikacja PWA (Android, iPhone/iPad, Chromebook, komputer)
-oraz jako natywny plik APK na Androida.
+Bez reklam, bez śledzenia, bez kont. Działa offline jako aplikacja PWA (Android, iPhone, iPad, Chromebook, komputer)
+oraz jako plik APK na Androida.
 
-> **English summary:** KalkuGraf is a free, ad-free scientific graphing calculator written as a single-page
-> Progressive Web App (vanilla JS, no frameworks, no build step). It includes 2D/3D plotting, ~4,400 functions,
-> an in-browser Python 3 (Pyodide), PDF reports, 77 UI languages and accessibility modes. An Android APK
-> wrapper is built with a pure-Python toolchain (no Android SDK required). Reviews and pull requests are welcome.
+> **English summary:** KalkuGraf is a free, ad-free scientific graphing calculator written as a Progressive Web App
+> (vanilla JS, no frameworks). It includes 2D/3D plotting, ~4,400 functions, an in-browser Python 3 (Pyodide),
+> PDF reports, 77 UI languages and accessibility modes. Ready-to-install APKs are built automatically by GitHub Actions
+> and published in [Releases](https://github.com/StaryG/KalkuGraf/releases/latest). Reviews and pull requests are welcome.
 
-<p>
-<img src="docs/kalkulator.png" width="200" alt="Kalkulator">
-<img src="docs/wykres-3d.png" width="200" alt="Wykres 3D">
-<img src="docs/python.png" width="200" alt="Python">
-<img src="docs/daltonizm.png" width="200" alt="Tryb dla daltonistów">
-</p>
+## Pobierz
+
+| Urządzenie | Jak zainstalować |
+|---|---|
+| **Android** | [**⬇ Pobierz KalkuGraf.apk**](https://github.com/StaryG/KalkuGraf/releases/latest/download/KalkuGraf.apk) – albo otwórz [wersję online](https://staryg.github.io/KalkuGraf/) w Chrome i wybierz *Zainstaluj aplikację* |
+| **iPhone / iPad** | otwórz [**staryg.github.io/KalkuGraf**](https://staryg.github.io/KalkuGraf/) w Safari → *Udostępnij* → *Do ekranu początkowego* |
+| **Chromebook / komputer** | otwórz [**staryg.github.io/KalkuGraf**](https://staryg.github.io/KalkuGraf/) w Chrome lub Edge → ikona instalacji w pasku adresu |
+| **Własny serwer** | [KalkuGraf-www.zip](https://github.com/StaryG/KalkuGraf/releases/latest/download/KalkuGraf-www.zip) – rozpakuj i wgraj na dowolny hosting HTTPS |
+
+Nie trzeba niczego kompilować – każde wydanie jest budowane automatycznie przez GitHub Actions.
+
+## Zrzuty ekranu
+
+<table>
+<tr>
+<td align="center"><img src="docs/kalkulator.png" width="190" alt="Kalkulator naukowy"><br><sub>Kalkulator</sub></td>
+<td align="center"><img src="docs/wykres-2d.png" width="190" alt="Wykresy 2D"><br><sub>Wykresy 2D: funkcje, krzywe uwikłane, nierówności</sub></td>
+<td align="center"><img src="docs/wykres-3d.png" width="190" alt="Wykres 3D"><br><sub>Wykresy 3D</sub></td>
+<td align="center"><img src="docs/python.png" width="190" alt="Python"><br><sub>Python 3</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/skorka-ocean.png" width="190" alt="Skórka Ocean, układ Pro"><br><sub>Skórka „Ocean”, układ Pro</sub></td>
+<td align="center"><img src="docs/skorki.png" width="190" alt="Wybór skórek"><br><sub>18 skórek + losowe</sub></td>
+<td align="center"><img src="docs/daltonizm.png" width="190" alt="Tryb dla daltonistów"><br><sub>Tryb dla daltonistów</sub></td>
+<td align="center"><img src="docs/mini-kalkulator.png" width="190" alt="Mini kalkulator"><br><sub>Pływający mini kalkulator</sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="docs/chromebook.png" width="800" alt="Widok na Chromebooku"><br><sub>Duży ekran (Chromebook, tablet, komputer)</sub></p>
+
+## Instalacja krok po kroku
+
+<details open><summary><b>Android – plik APK</b></summary>
+
+1. Na telefonie otwórz [link do pobrania KalkuGraf.apk](https://github.com/StaryG/KalkuGraf/releases/latest/download/KalkuGraf.apk).
+2. Po pobraniu dotknij powiadomienia lub otwórz plik w aplikacji *Pliki*.
+3. Gdy telefon zapyta, zezwól na *instalowanie nieznanych aplikacji* z przeglądarki lub menedżera plików.
+4. Dotknij **Zainstaluj**. Wymagany Android 10 lub nowszy.
+
+Aktualizacja: pobierz nowszy APK z [Releases](https://github.com/StaryG/KalkuGraf/releases) i zainstaluj go na poprzednim – dane zostają.
+</details>
+
+<details><summary><b>iPhone i iPad</b></summary>
+
+1. Otwórz [staryg.github.io/KalkuGraf](https://staryg.github.io/KalkuGraf/) w **Safari**.
+2. Dotknij **Udostępnij** (kwadrat ze strzałką – na iPadzie u góry ekranu) → **Do ekranu początkowego** → **Dodaj**.
+   W iOS/iPadOS 26 zostaw włączone *Otwórz jako aplikację internetową*.
+3. Uruchamiaj KalkuGraf ikoną z ekranu początkowego – działa na pełnym ekranie i bez internetu.
+
+Działa na każdej wersji iPadOS i na starszych iPadach od iOS 10.3 (szczegóły w tabeli niżej).
+</details>
+
+<details><summary><b>Chromebook, Windows, macOS, Linux</b></summary>
+
+1. Otwórz [staryg.github.io/KalkuGraf](https://staryg.github.io/KalkuGraf/) w Chrome lub Edge.
+2. Kliknij ikonę instalacji po prawej stronie paska adresu (albo menu ⋮ → *Przesyłaj, zapisuj i udostępniaj* → *Zainstaluj stronę jako aplikację*).
+3. KalkuGraf otwiera się we własnym oknie; skróty: <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>0</kbd> zakładki, <kbd>Alt</kbd>+<kbd>M</kbd> mini kalkulator, <kbd>F1</kbd> pomoc.
+
+Na Chromebooku ze Sklepem Play można też zainstalować plik APK.
+</details>
+
+Więcej: [docs/INSTALACJA.md](docs/INSTALACJA.md).
 
 ---
 
 ## Spis treści
 
 - [Funkcje](#funkcje)
-- [Szybki start](#szybki-start)
+- [Uruchomienie z kodu](#uruchomienie-z-kodu)
 - [Struktura repozytorium](#struktura-repozytorium)
 - [Architektura](#architektura)
 - [Budowanie APK](#budowanie-apk)
+- [Automatyczne budowanie (GitHub Actions)](#automatyczne-budowanie-github-actions)
 - [Wydawanie aktualizacji](#wydawanie-aktualizacji)
 - [Prywatność i uprawnienia](#prywatność-i-uprawnienia)
 - [Testowanie](#testowanie)
 - [Znane ograniczenia](#znane-ograniczenia)
 - [Jak pomóc](#jak-pomóc)
 - [Licencja i biblioteki zewnętrzne](#licencja-i-biblioteki-zewnętrzne)
-
----
 
 ## Funkcje
 
@@ -57,9 +113,9 @@ oraz jako natywny plik APK na Androida.
 | **Aktualizacje** | Sprawdzanie nowej wersji (`version.json`) i aktualizacja jednym przyciskiem |
 | **Pomoc** | Wbudowana instrukcja obsługi z przykładami (PL/EN) |
 
-## Szybki start
+## Uruchomienie z kodu
 
-Aplikacja nie wymaga kompilacji ani instalowania zależności.
+Aplikacja to statyczne pliki – nie wymaga kompilacji.
 
 ```bash
 git clone https://github.com/StaryG/KalkuGraf.git
@@ -71,14 +127,7 @@ python3 -m http.server 8000
 > Otwarcie `index.html` bezpośrednio z dysku (`file://`) też działa, ale wtedy nie działa service worker
 > (tryb offline i instalacja jako aplikacja).
 
-**Publikacja na GitHub Pages:** Settings → Pages → *Deploy from a branch* → `main` / `(root)`.
-Po chwili aplikacja będzie dostępna pod `https://StaryG.github.io/KalkuGraf/` i można ją zainstalować:
-
-- **Android:** Chrome → menu ⋮ → *Zainstaluj aplikację* (albo plik APK z zakładki *Releases*),
-- **iPhone/iPad:** Safari → *Udostępnij* → *Do ekranu początkowego* (wszystkie wersje iPadOS i starsze iPady od iOS 10.3 – patrz niżej),
-- **Chromebook / komputer:** Chrome → ikona instalacji w pasku adresu.
-
-Szczegóły: [docs/INSTALACJA.md](docs/INSTALACJA.md).
+**Własna kopia online:** Settings → Pages → *Deploy from a branch* → `main` / `(root)`.
 
 ### Obsługiwane wersje iPada
 
@@ -150,12 +199,12 @@ Wymagania: Python 3.8+, JDK (`keytool`, `jarsigner`). Android SDK **nie** jest p
 
 ```bash
 # podpis kluczem testowym (tworzony automatycznie w tools/debug.jks)
-python3 tools/build_apk.py build/KalkuGraf.apk 1.5.0 5
+python3 tools/build_apk.py build/KalkuGraf.apk 1.5.1 10501
 
 # podpis własnym kluczem wydania (klucza NIE trzymaj w repozytorium)
 export KALKUGRAF_KEYSTORE=~/klucze/kalkugraf-release.jks
 export KALKUGRAF_KEY_PASS='twoje-hasło'
-python3 tools/build_apk.py build/KalkuGraf.apk 1.5.0 5
+python3 tools/build_apk.py build/KalkuGraf.apk 1.5.1 10501
 
 # weryfikacja
 python3 tools/check.py build/KalkuGraf.apk
@@ -165,15 +214,37 @@ jarsigner -verify build/KalkuGraf.apk
 Argumenty: `ścieżka_wyjściowa versionName versionCode`. `versionCode` musi rosnąć przy każdym wydaniu.
 Aplikacja z APK aktualizuje się tylko wtedy, gdy nowa wersja jest podpisana **tym samym kluczem**.
 
+## Automatyczne budowanie (GitHub Actions)
+
+Plik [`.github/workflows/build.yml`](.github/workflows/build.yml) uruchamia się przy każdym pushu i pull requeście:
+
+1. **Sprawdzenie plików** – odtwarza pliki generowane (`npm run build`) i sprawdza, czy są aktualne,
+   porównuje numer wersji w `version.json`, `package.json`, `index.html` i `sw.js`, sprawdza składnię JS.
+2. **Budowanie APK** – buduje i weryfikuje `KalkuGraf.apk` oraz paczkę `KalkuGraf-www.zip`
+   (do pobrania w zakładce *Actions* → wybrany przebieg → *Artifacts*).
+3. **Wydanie** – po wypchnięciu tagu `v1.2.3` albo ręcznie (*Actions* → *Budowanie APK* → *Run workflow* →
+   zaznacz *Opublikuj wydanie*) tworzy wydanie w *Releases* z opisem zmian z `CHANGELOG.md`.
+
+`versionCode` APK jest liczony z numeru wersji: `1.5.1` → `10501`.
+
+**Podpis APK.** Aby wydania aktualizowały się na telefonach, dodaj w *Settings → Secrets and variables → Actions*:
+
+| Sekret | Zawartość |
+|---|---|
+| `KALKUGRAF_KEYSTORE_B64` | plik klucza `.jks` zakodowany w base64 (`base64 -w0 klucz.jks`) |
+| `KALKUGRAF_KEY_PASS` | hasło do klucza |
+
+Bez sekretów APK jest podpisywany kluczem testowym (instaluje się normalnie, ale nie zaktualizuje wersji podpisanej
+kluczem wydania). W pull requestach z forków sekrety nie są dostępne – to zamierzone.
+
 ## Wydawanie aktualizacji
 
-1. Zmień numer wersji w trzech miejscach: `APP_VERSION` w `index.html`, `VERSION` w `sw.js`, `version` w `version.json`
-   (w `version.json` wpisz też krótki opis zmian).
-2. Jeśli zmieniłeś `index.html`, `tools/lib-*.js`, `i18n.js` lub `help.js`, uruchom `npm install` (raz) i `npm run build`
-   – odświeży `lib.js` oraz pliki wersji zgodnej (`index-legacy.html`, `*.legacy.js`, `compat.css`).
-3. Dopisz zmiany do [CHANGELOG.md](CHANGELOG.md).
-4. Wypchnij zmiany na `main` – GitHub Pages opublikuje nową wersję, a użytkownicy dostaną ją przyciskiem *Aktualizacje*.
-5. Zbuduj APK z nowym `versionCode` i dodaj go do *Releases* z tagiem `v1.x.y`.
+1. Zmień numer wersji w `version.json` (z krótkim opisem zmian), `package.json`, `APP_VERSION` w `index.html` i `VERSION` w `sw.js`.
+2. Jeśli zmieniłeś `index.html`, `tools/lib-*.js`, `i18n.js` lub `help.js`, uruchom `npm install` (raz) i `npm run build`.
+3. Dopisz zmiany do [CHANGELOG.md](CHANGELOG.md) w sekcji `## [x.y.z] – data`.
+4. Wypchnij zmiany na `main` – GitHub Pages opublikuje nową wersję, a zainstalowane aplikacje dostaną ją przyciskiem *Aktualizacje*.
+5. Opublikuj wydanie: `git tag v1.2.3 && git push origin v1.2.3` albo *Run workflow* z zaznaczonym *Opublikuj wydanie*.
+   GitHub Actions zbuduje APK i doda go do *Releases*.
 
 ## Prywatność i uprawnienia
 
@@ -186,7 +257,8 @@ Aplikacja z APK aktualizuje się tylko wtedy, gdy nowa wersja jest podpisana **t
 
 ## Testowanie
 
-Projekt był testowany ręcznie i skryptami Playwright (Chrome) w widokach telefonu, tabletu, Chromebooka
+Każda zmiana przechodzi automatyczne sprawdzenie w GitHub Actions (pliki generowane, wersje, składnia, budowa i weryfikacja APK).
+Aplikacja była testowana ręcznie i skryptami Playwright (Chrome) w widokach telefonu, tabletu, Chromebooka
 (1366×768) i małego okna, w trybie jasnym i ciemnym oraz w kilku językach (w tym RTL).
 
 Sprawdzone: wyniki silnika obliczeń, poprawność plików PDF, tryb offline (service worker), wykresy 2D/3D,

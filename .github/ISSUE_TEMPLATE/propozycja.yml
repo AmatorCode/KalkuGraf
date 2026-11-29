@@ -1,0 +1,22 @@
+name: Propozycja
+description: Pomysł na nową funkcję lub ulepszenie
+labels: [propozycja]
+body:
+  - type: textarea
+    id: cel
+    attributes:
+      label: Co chcesz osiągnąć?
+      description: Opisz sytuację, w której brakuje Ci tej funkcji.
+    validations:
+      required: true
+  - type: textarea
+    id: rozwiazanie
+    attributes:
+      label: Jak to mogłoby działać?
+      description: Np. jak robią to inne kalkulatory (Casio, TI, NumWorks, Desmos, GeoGebra).
+  - type: checkboxes
+    id: pomoc
+    attributes:
+      label: Pomoc
+      options:
+        - label: Mogę pomóc w przygotowaniu tej zmiany (kod, testy lub tłumaczenie)
