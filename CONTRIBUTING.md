@@ -4,7 +4,7 @@ Dziękujemy za chęć pomocy! Każda forma wkładu się liczy: zgłoszenie błę
 
 ## Zgłaszanie błędów i pomysłów
 
-Otwórz [*Issue*](https://github.com/StaryG/KalkuGraf/issues/new/choose) i wybierz szablon:
+Otwórz [*Issue*](https://github.com/AmatorCode/KalkuGraf/issues/new/choose) i wybierz szablon:
 - **Błąd** – podaj wersję aplikacji (Ustawienia → Wersja), urządzenie i system (np. „Pixel 7, Android 14, APK”
   albo „iPad Air 2, iPadOS 15.8, Safari”), kroki prowadzące do błędu, wynik oczekiwany i otrzymany, zrzut ekranu.
 - **Błędny wynik obliczeń** – dokładne wyrażenie, tryb kątów (DEG/RAD/GRAD) i wartość poprawną ze źródłem.
@@ -18,7 +18,7 @@ nawet krótkie „działa na …” pomaga.
 Potrzebujesz: Git, Python 3.8+, Node.js 18+. Do budowania APK dodatkowo JDK (`keytool`, `jarsigner`).
 
 ```bash
-git clone https://github.com/StaryG/KalkuGraf.git
+git clone https://github.com/AmatorCode/KalkuGraf.git
 cd KalkuGraf
 npm install                   # TypeScript i acorn – tylko do budowania wersji zgodnej
 python3 -m http.server 8000   # aplikacja pod http://localhost:8000

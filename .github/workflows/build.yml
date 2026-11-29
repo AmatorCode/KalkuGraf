@@ -162,7 +162,7 @@ jobs:
           ---
           **Instalacja**
           - **Android:** pobierz `KalkuGraf.apk` poniżej, otwórz plik i zezwól na instalację z tego źródła.
-          - **iPhone / iPad / Chromebook / komputer:** otwórz https://staryg.github.io/KalkuGraf/ i dodaj aplikację do ekranu początkowego (Safari) albo zainstaluj z paska adresu (Chrome).
+          - **iPhone / iPad / Chromebook / komputer:** otwórz https://amatorcode.github.io/KalkuGraf/ i dodaj aplikację do ekranu początkowego (Safari) albo zainstaluj z paska adresu (Chrome).
           - **Własny serwer:** rozpakuj `KalkuGraf-www.zip` i wgraj zawartość na dowolny hosting HTTPS.
           EOF
           cat notes.md

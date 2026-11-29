@@ -1,7 +1,7 @@
 # KalkuGraf – graficzny kalkulator naukowy
 
-[![Budowanie APK](https://github.com/StaryG/KalkuGraf/actions/workflows/build.yml/badge.svg)](https://github.com/StaryG/KalkuGraf/actions/workflows/build.yml)
-[![Najnowsze wydanie](https://img.shields.io/github/v/release/StaryG/KalkuGraf?label=wydanie)](https://github.com/StaryG/KalkuGraf/releases/latest)
+[![Budowanie APK](https://github.com/AmatorCode/KalkuGraf/actions/workflows/build.yml/badge.svg)](https://github.com/AmatorCode/KalkuGraf/actions/workflows/build.yml)
+[![Najnowsze wydanie](https://img.shields.io/github/v/release/AmatorCode/KalkuGraf?label=wydanie)](https://github.com/AmatorCode/KalkuGraf/releases/latest)
 ![platformy](https://img.shields.io/badge/platformy-Android%20%7C%20iPhone%20%7C%20iPad%20%7C%20ChromeOS%20%7C%20WWW-green)
 ![licencja](https://img.shields.io/badge/licencja-MIT-lightgrey)
 ![reklamy](https://img.shields.io/badge/reklamy-brak-brightgreen)
@@ -13,16 +13,16 @@ oraz jako plik APK na Androida.
 > **English summary:** KalkuGraf is a free, ad-free scientific graphing calculator written as a Progressive Web App
 > (vanilla JS, no frameworks). It includes 2D/3D plotting, ~4,400 functions, an in-browser Python 3 (Pyodide),
 > PDF reports, 77 UI languages and accessibility modes. Ready-to-install APKs are built automatically by GitHub Actions
-> and published in [Releases](https://github.com/StaryG/KalkuGraf/releases/latest). Reviews and pull requests are welcome.
+> and published in [Releases](https://github.com/AmatorCode/KalkuGraf/releases/latest). Reviews and pull requests are welcome.
 
 ## Pobierz
 
 | Urządzenie | Jak zainstalować |
 |---|---|
-| **Android** | [**⬇ Pobierz KalkuGraf.apk**](https://github.com/StaryG/KalkuGraf/releases/latest/download/KalkuGraf.apk) – albo otwórz [wersję online](https://staryg.github.io/KalkuGraf/) w Chrome i wybierz *Zainstaluj aplikację* |
-| **iPhone / iPad** | otwórz [**staryg.github.io/KalkuGraf**](https://staryg.github.io/KalkuGraf/) w Safari → *Udostępnij* → *Do ekranu początkowego* |
-| **Chromebook / komputer** | otwórz [**staryg.github.io/KalkuGraf**](https://staryg.github.io/KalkuGraf/) w Chrome lub Edge → ikona instalacji w pasku adresu |
-| **Własny serwer** | [KalkuGraf-www.zip](https://github.com/StaryG/KalkuGraf/releases/latest/download/KalkuGraf-www.zip) – rozpakuj i wgraj na dowolny hosting HTTPS |
+| **Android** | [**⬇ Pobierz KalkuGraf.apk**](https://github.com/AmatorCode/KalkuGraf/releases/latest/download/KalkuGraf.apk) – albo otwórz [wersję online](https://amatorcode.github.io/KalkuGraf/) w Chrome i wybierz *Zainstaluj aplikację* |
+| **iPhone / iPad** | otwórz [**amatorcode.github.io/KalkuGraf**](https://amatorcode.github.io/KalkuGraf/) w Safari → *Udostępnij* → *Do ekranu początkowego* |
+| **Chromebook / komputer** | otwórz [**amatorcode.github.io/KalkuGraf**](https://amatorcode.github.io/KalkuGraf/) w Chrome lub Edge → ikona instalacji w pasku adresu |
+| **Własny serwer** | [KalkuGraf-www.zip](https://github.com/AmatorCode/KalkuGraf/releases/latest/download/KalkuGraf-www.zip) – rozpakuj i wgraj na dowolny hosting HTTPS |
 
 Nie trzeba niczego kompilować – każde wydanie jest budowane automatycznie przez GitHub Actions.
 
@@ -49,17 +49,17 @@ Nie trzeba niczego kompilować – każde wydanie jest budowane automatycznie pr
 
 <details open><summary><b>Android – plik APK</b></summary>
 
-1. Na telefonie otwórz [link do pobrania KalkuGraf.apk](https://github.com/StaryG/KalkuGraf/releases/latest/download/KalkuGraf.apk).
+1. Na telefonie otwórz [link do pobrania KalkuGraf.apk](https://github.com/AmatorCode/KalkuGraf/releases/latest/download/KalkuGraf.apk).
 2. Po pobraniu dotknij powiadomienia lub otwórz plik w aplikacji *Pliki*.
 3. Gdy telefon zapyta, zezwól na *instalowanie nieznanych aplikacji* z przeglądarki lub menedżera plików.
 4. Dotknij **Zainstaluj**. Wymagany Android 10 lub nowszy.
 
-Aktualizacja: pobierz nowszy APK z [Releases](https://github.com/StaryG/KalkuGraf/releases) i zainstaluj go na poprzednim – dane zostają.
+Aktualizacja: pobierz nowszy APK z [Releases](https://github.com/AmatorCode/KalkuGraf/releases) i zainstaluj go na poprzednim – dane zostają.
 </details>
 
 <details><summary><b>iPhone i iPad</b></summary>
 
-1. Otwórz [staryg.github.io/KalkuGraf](https://staryg.github.io/KalkuGraf/) w **Safari**.
+1. Otwórz [amatorcode.github.io/KalkuGraf](https://amatorcode.github.io/KalkuGraf/) w **Safari**.
 2. Dotknij **Udostępnij** (kwadrat ze strzałką – na iPadzie u góry ekranu) → **Do ekranu początkowego** → **Dodaj**.
    W iOS/iPadOS 26 zostaw włączone *Otwórz jako aplikację internetową*.
 3. Uruchamiaj KalkuGraf ikoną z ekranu początkowego – działa na pełnym ekranie i bez internetu.
@@ -69,7 +69,7 @@ Działa na każdej wersji iPadOS i na starszych iPadach od iOS 10.3 (szczegóły
 
 <details><summary><b>Chromebook, Windows, macOS, Linux</b></summary>
 
-1. Otwórz [staryg.github.io/KalkuGraf](https://staryg.github.io/KalkuGraf/) w Chrome lub Edge.
+1. Otwórz [amatorcode.github.io/KalkuGraf](https://amatorcode.github.io/KalkuGraf/) w Chrome lub Edge.
 2. Kliknij ikonę instalacji po prawej stronie paska adresu (albo menu ⋮ → *Przesyłaj, zapisuj i udostępniaj* → *Zainstaluj stronę jako aplikację*).
 3. KalkuGraf otwiera się we własnym oknie; skróty: <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>0</kbd> zakładki, <kbd>Alt</kbd>+<kbd>M</kbd> mini kalkulator, <kbd>F1</kbd> pomoc.
 
@@ -118,7 +118,7 @@ Więcej: [docs/INSTALACJA.md](docs/INSTALACJA.md).
 Aplikacja to statyczne pliki – nie wymaga kompilacji.
 
 ```bash
-git clone https://github.com/StaryG/KalkuGraf.git
+git clone https://github.com/AmatorCode/KalkuGraf.git
 cd KalkuGraf
 python3 -m http.server 8000
 # otwórz http://localhost:8000 w przeglądarce
