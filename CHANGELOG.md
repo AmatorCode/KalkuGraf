@@ -4,6 +4,12 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), numer
 
 ## [Unreleased]
 
+## [1.5.2] – 2026-11-29
+### Dodane
+- Dobrowolne wsparcie projektu przez PayPal: *Ustawienia → Wesprzyj projekt*, rozdział w Pomocy (PL/EN),
+  sekcja w README i przycisk *Sponsor* na GitHubie. Aplikacja pozostaje darmowa, bez reklam, na licencji MIT;
+  wpłata nie odblokowuje żadnych funkcji.
+
 ## [1.5.1] – 2026-11-29
 ### Dodane
 - Automatyczne budowanie APK w GitHub Actions: każda zmiana jest sprawdzana, a wydania z gotowym `KalkuGraf.apk`

@@ -1,4 +1,4 @@
 {
-  "version": "1.5.1",
-  "notes": "Wynik zawsze mieści się w wyświetlaczu (automatyczne zmniejszanie czcionki); automatyczne budowanie APK i wydania na GitHubie."
+  "version": "1.5.2",
+  "notes": "Możliwość dobrowolnego wsparcia projektu przez PayPal (Ustawienia → Wesprzyj projekt). Aplikacja nadal jest darmowa i bez reklam."
 }

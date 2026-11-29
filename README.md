@@ -5,6 +5,7 @@
 ![platformy](https://img.shields.io/badge/platformy-Android%20%7C%20iPhone%20%7C%20iPad%20%7C%20ChromeOS%20%7C%20WWW-green)
 ![licencja](https://img.shields.io/badge/licencja-MIT-lightgrey)
 ![reklamy](https://img.shields.io/badge/reklamy-brak-brightgreen)
+[![Wesprzyj](https://img.shields.io/badge/wesprzyj-PayPal-00457C?logo=paypal)](https://paypal.me/pwrp543)
 
 Darmowy, otwarty kalkulator naukowy z wykresami 2D/3D, Pythonem, macierzami, statystyką i raportami PDF.
 Bez reklam, bez śledzenia, bez kont. Działa offline jako aplikacja PWA (Android, iPhone, iPad, Chromebook, komputer)
@@ -93,6 +94,7 @@ Więcej: [docs/INSTALACJA.md](docs/INSTALACJA.md).
 - [Testowanie](#testowanie)
 - [Znane ograniczenia](#znane-ograniczenia)
 - [Jak pomóc](#jak-pomóc)
+- [Wesprzyj projekt](#wesprzyj-projekt)
 - [Licencja i biblioteki zewnętrzne](#licencja-i-biblioteki-zewnętrzne)
 
 ## Funkcje
@@ -289,9 +291,23 @@ Szczególnie przydatne:
 - poprawki tłumaczeń (pliki `lang-xx.js`),
 - testy automatyczne i podział `index.html` na moduły.
 
+## Wesprzyj projekt
+
+KalkuGraf jest i pozostanie **darmowy, bez reklam i na licencji MIT**. Jeśli aplikacja Ci pomaga, możesz dobrowolnie
+wesprzeć jej rozwój dowolną kwotą:
+
+[![Wesprzyj przez PayPal](https://img.shields.io/badge/Wesprzyj_przez-PayPal-00457C?style=for-the-badge&logo=paypal)](https://paypal.me/pwrp543)
+
+- Wpłata nie odblokowuje żadnych funkcji – wszystko działa tak samo dla każdego.
+- Ten sam przycisk jest w aplikacji: *Ustawienia → Wesprzyj projekt* oraz w zakładce *Pomoc*.
+- Wsparcie przeznaczone jest na rozwój aplikacji, testy na urządzeniach i utrzymanie projektu.
+- Możesz też pomóc za darmo: zgłaszaj błędy, testuj na swoich urządzeniach, tłumacz, dawaj ⭐ repozytorium.
+
 ## Licencja i biblioteki zewnętrzne
 
-Kod projektu: licencja **MIT** – zobacz [LICENSE](LICENSE).
+Kod projektu: licencja **MIT** – zobacz [LICENSE](LICENSE). Licencja się nie zmienia: każdy może używać,
+zmieniać i rozpowszechniać kod (także komercyjnie), zachowując informację o prawach autorskich. Dobrowolne wpłaty
+nie wpływają na licencję ani na dostęp do funkcji.
 
 | Komponent | Licencja | Sposób użycia |
 |---|---|---|

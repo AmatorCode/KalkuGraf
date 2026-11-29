@@ -554,6 +554,11 @@ html.a11-focus :focus-visible{outline:3px solid var(--acc)!important;outline-off
   <label>Powiadom, gdy program Python skończy w tle</label><div class="seg" data-a11="notif"><button data-v="0">Wyłączone</button><button data-v="1">Włączone</button></div>
   <p class="hint">Programy Pythona liczą dalej, gdy zminimalizujesz aplikację lub przełączysz się na inną. Po zakończeniu dostaniesz powiadomienie, a ikona aplikacji – plakietkę. Wszystkie dane zapisują się automatycznie przy wyjściu.</p>
  </div>
+ <div class="card" id="s-donate">
+  <h3 style="margin-top:0">Wesprzyj projekt ☕</h3>
+  <p class="hint">KalkuGraf jest darmowy, bez reklam i na otwartej licencji MIT – tak zostanie. Jeśli aplikacja Ci pomaga, możesz dobrowolnie wesprzeć jej rozwój dowolną kwotą przez PayPal. Wszystkie funkcje działają tak samo bez wpłaty.</p>
+  <div class="btns"><button class="btn sm pri" id="s-pp">Wesprzyj przez PayPal</button></div>
+ </div>
  <div class="card">
   <h3 style="margin-top:0">Aplikacja</h3>
   <table class="kv"><tr><td>Wersja</td><td id="s-ver"></td></tr><tr><td>Reklamy</td><td>brak</td></tr><tr><td>Dane</td><td>tylko na tym urządzeniu</td></tr><tr><td>Tryb</td><td id="s-mode"></td></tr></table>
@@ -677,7 +682,7 @@ var __values = (this && this.__values) || function(o) {
     var _this = this;
     {
         'use strict';
-        var APP_VERSION_1 = '1.5.1';
+        var APP_VERSION_1 = '1.5.2';
         var $_1 = function (s, r) {
             if (r === void 0) { r = document; }
             return r.querySelector(s);
@@ -5347,6 +5352,23 @@ var __values = (this && this.__values) || function(o) {
             addEventListener('resize', fit);
             fit();
         })();
+        var DONATE_URL_1 = 'https://paypal.me/pwrp543';
+        function openExt(u) { if (AB_1) {
+            location.href = u;
+            return;
+        } var w = window.open(u, '_blank'); if (w) {
+            try {
+                w.opener = null;
+            }
+            catch (e) { }
+        }
+        else
+            location.href = u; }
+        $_1('#s-pp').onclick = function () { return openExt(DONATE_URL_1); };
+        document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-donate]'); if (a) {
+            e.preventDefault();
+            openExt(DONATE_URL_1);
+        } });
         var RE_L_1 = (function () { try {
             return new RegExp('\\p{L}', 'u');
         }

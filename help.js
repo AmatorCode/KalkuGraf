@@ -115,6 +115,9 @@ pl:`<h2>Instrukcja obsługi</h2>
 <li>Na Chromebooku i komputerze z Chrome przycisk <b>⧉</b> przenosi mini kalkulator do <b>osobnego małego okna zawsze na wierzchu</b> – zostaje widoczny, nawet gdy zminimalizujesz aplikację i pracujesz w innym programie.</li>
 <li>Gdy zminimalizujesz aplikację lub przełączysz się na inną, programy Pythona liczą dalej. Włącz <b>Ustawienia → Okno i praca w tle → Powiadom…</b>, a po zakończeniu dostaniesz powiadomienie i plakietkę na ikonie. W tytule okna podczas pracy widać ⏳.</li>
 <li>Wszystkie dane (wyrażenia, wykresy, skrypty, historia) zapisują się automatycznie przy minimalizacji i zamknięciu, więc po powrocie kontynuujesz od tego samego miejsca.</li></ul></details>
+<details><summary>Wesprzyj projekt ☕</summary>
+<p>KalkuGraf jest i pozostanie darmowy, bez reklam i bez kont, na otwartej licencji MIT. Jeśli aplikacja Ci pomaga, możesz dobrowolnie wesprzeć jej rozwój dowolną kwotą: <a href="https://paypal.me/pwrp543" data-donate>paypal.me/pwrp543</a> (także w Ustawieniach → Wesprzyj projekt). Wpłata nie odblokowuje żadnych funkcji – wszystko działa tak samo dla każdego.</p>
+<p>Możesz też pomóc za darmo: zgłaszaj błędy, testuj na swoich urządzeniach i poleć KalkuGraf znajomym.</p></details>
 <details><summary>Ustawienia, języki i aktualizacje</summary>
 <ul><li>Język: automatyczny (jak w telefonie) lub jeden z 77 języków. Języki pisane od prawej do lewej są obsługiwane.</li>
 <li>Format wyniku, liczba cyfr, przecinek lub kropka, grupowanie cyfr, motyw jasny lub ciemny, wibracja klawiszy.</li>
@@ -213,6 +216,9 @@ en:`<h2>User guide</h2>
 <li>On a Chromebook or computer with Chrome, <b>⧉</b> moves the mini calculator into a <b>small always-on-top window</b> that stays visible even when you minimise the app.</li>
 <li>Python programs keep running when you minimise the app. Turn on <b>Settings → Window and background work → Notify…</b> to get a notification and an icon badge when they finish. ⏳ in the window title shows a running program.</li>
 <li>All data is saved automatically when you minimise or close the app.</li></ul></details>
+<details><summary>Support the project ☕</summary>
+<p>KalkuGraf is and will stay free, ad-free and account-free under the open MIT licence. If the app helps you, you can voluntarily support its development with any amount: <a href="https://paypal.me/pwrp543" data-donate>paypal.me/pwrp543</a> (also in Settings → Support the project). Donating does not unlock anything – every feature works the same for everyone.</p>
+<p>You can also help for free: report bugs, test on your devices and recommend KalkuGraf to friends.</p></details>
 <details><summary>Settings, languages and updates</summary>
 <ul><li>Language: automatic (same as the phone) or one of 77 languages, including right-to-left scripts. Languages other than Polish and English translate the main interface; other texts appear in English.</li>
 <li>The app checks for updates every 12 hours. <b>Check for updates</b> checks now. When “New version available” appears, tap <b>Update</b>.</li></ul></details>
