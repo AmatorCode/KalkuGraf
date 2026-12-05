@@ -582,7 +582,7 @@ html.a11-focus :focus-visible{outline:3px solid var(--acc)!important;outline-off
 <script>
 {
 'use strict';
-const APP_VERSION='1.5.2';
+const APP_VERSION='1.5.3';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -1291,13 +1291,17 @@ let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();in
 $('#s-inst').onclick=async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice;instEv=null;$('#s-inst').hidden=true};
 const cmpVer=(a,b)=>{const p=String(a).split('.').map(Number),q=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((p[i]||0)!==(q[i]||0))return (p[i]||0)-(q[i]||0)}return 0};
 let swReg=null;
+/* --- aktualizacje wersji APK (plik z GitHub Releases) --- */
+var UPD_APK=false;const UPD_REMOTE='https://amatorcode.github.io/KalkuGraf/version.json',UPD_APK_URL='https://github.com/AmatorCode/KalkuGraf/releases/latest/download/KalkuGraf.apk';
 async function checkUpdate(manual){const msg=t=>{$('#s-updmsg').textContent=t;if(manual)toast(t,3000)};
- if(AB){if(manual)msg('Wersja '+APP_VERSION+'. Nowszą wersję zainstalujesz, otwierając nowszy plik KalkuGraf.apk – dane zostaną zachowane.');return}
- if(!/^https?:/.test(location.protocol)){if(manual)msg('Aktualizacje działają, gdy aplikacja jest otwarta z adresu www (np. GitHub Pages) – zobacz instrukcję.');return}
- try{const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'});const j=await r.json();S.lastUpd=Date.now();save();
+ const apk=!!AB&&!/^https?:/.test(location.protocol);
+ if(!apk&&!/^https?:/.test(location.protocol)){if(manual)msg('Aktualizacje działają, gdy aplikacja jest otwarta z adresu www (np. GitHub Pages) – zobacz instrukcję.');return}
+ /* w APK: wersja sprawdzana na stronie projektu, nowy plik pobierany z GitHub Releases */
+ UPD_APK=apk;
+ try{const r=await fetch((apk?UPD_REMOTE:'version.json')+'?ts='+Date.now(),{cache:'no-store'});const j=await r.json();S.lastUpd=Date.now();save();
   if(j.version&&cmpVer(j.version,APP_VERSION)>0){$('#upd-t').textContent='Dostępna wersja '+j.version+(j.notes?' – '+j.notes:'');$('#upd').classList.add('on');msg('Dostępna wersja '+j.version)}
-  else if(manual)msg('Masz najnowszą wersję ('+APP_VERSION+').')}catch(e){if(manual)msg('Nie udało się sprawdzić – brak internetu lub plik version.json niedostępny.')}}
-async function applyUpdate(){$('#upd-b').textContent='Aktualizuję…';try{if(swReg){await swReg.update();const w=swReg.waiting||swReg.installing;if(w){navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());if(w.state==='installed')w.postMessage('skip');else w.addEventListener('statechange',()=>{if(w.state==='installed')w.postMessage('skip')});setTimeout(()=>location.reload(),6000);return}}}catch(e){}location.reload()}
+  else if(manual)msg('Masz najnowszą wersję ('+APP_VERSION+').')}catch(e){if(manual)msg(UPD_APK?'Nie udało się sprawdzić – brak internetu.':'Nie udało się sprawdzić – brak internetu lub plik version.json niedostępny.')}}
+async function applyUpdate(){if(UPD_APK){openExt(UPD_APK_URL);return}$('#upd-b').textContent='Aktualizuję…';try{if(swReg){await swReg.update();const w=swReg.waiting||swReg.installing;if(w){navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());if(w.state==='installed')w.postMessage('skip');else w.addEventListener('statechange',()=>{if(w.state==='installed')w.postMessage('skip')});setTimeout(()=>location.reload(),6000);return}}}catch(e){}location.reload()}
 $('#s-upd').onclick=()=>checkUpdate(true);$('#upd-b').onclick=applyUpdate;
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').then(reg=>{swReg=reg;if(reg.waiting&&navigator.serviceWorker.controller){$('#upd').classList.add('on')}
  reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){$('#upd-t').textContent='Nowa wersja gotowa do zainstalowania';$('#upd').classList.add('on')}})})}).catch(()=>{})}

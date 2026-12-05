@@ -4,6 +4,17 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), numer
 
 ## [Unreleased]
 
+## [1.5.3] – 2026-12-05
+### Bezpieczeństwo
+- Nowy klucz podpisu APK (RSA 4096, silne hasło). Stary klucz był dołączony do paczek ZIP rozsyłanych poza
+  repozytorium, dlatego został wycofany. Odcisk SHA-256 nowego certyfikatu:
+  `D5:56:47:CB:57:8F:DF:43:59:DB:ED:6D:82:73:2B:F8:9C:A0:23:1E:72:61:4F:D6:62:A2:E5:1B:CB:2B:C0:A3`.
+  **APK w wersji 1.5.2 i starszych nie zaktualizuje się na nową** – trzeba ją raz odinstalować i zainstalować
+  nowy plik z Releases. Wersji instalowanej ze strony (PWA) to nie dotyczy.
+### Dodane
+- Wersja APK sama sprawdza aktualizacje (plik `version.json` na stronie projektu) i otwiera pobieranie nowego APK
+  z GitHub Releases.
+
 ## [1.5.2] – 2026-11-29
 ### Dodane
 - Dobrowolne wsparcie projektu przez PayPal: *Ustawienia → Wesprzyj projekt*, rozdział w Pomocy (PL/EN),

@@ -124,7 +124,7 @@ pl:`<h2>Instrukcja obsługi</h2>
 <li>Aplikacja sama sprawdza aktualizacje co 12 godzin. Przycisk <b>Sprawdź aktualizacje</b> robi to od razu. Gdy pojawi się pasek „Dostępna nowa wersja”, dotknij <b>Aktualizuj</b>.</li></ul></details>
 <details><summary>Instalacja na Androidzie</summary>
 <ol><li>Otwórz adres aplikacji w Chrome (np. Twoją stronę na GitHub Pages).</li><li>Menu ⋮ → <b>Zainstaluj aplikację</b> (albo „Dodaj do ekranu głównego”).</li><li>Ikona KalkuGraf pojawi się na ekranie głównym. Aplikacja działa offline.</li></ol>
-<p>Plik APK możesz zbudować w serwisie pwabuilder.com z tego samego adresu. Aktualizacje nadal przychodzą automatycznie.</p></details>
+<p>Gotowy plik <b>KalkuGraf.apk</b> pobierzesz z zakładki <i>Releases</i> repozytorium AmatorCode/KalkuGraf na GitHubie. Wersja APK sama sprawdza aktualizacje i otwiera pobieranie nowego pliku.</p><p><b>Od wersji 1.5.3 APK ma nowy klucz podpisu.</b> Jeśli masz APK 1.5.2 lub starszy, zrób kopię danych (zakładka Raport → Kopia zapasowa), odinstaluj go, zainstaluj nowy plik i przywróć dane (Raport → Przywróć z pliku).</p></details>
 <details><summary>Instalacja na iPhonie i iPadzie</summary>
 <ol><li>Otwórz adres aplikacji w <b>Safari</b> (np. Twoją stronę na GitHub Pages).</li><li>Dotknij <b>Udostępnij</b> (kwadrat ze strzałką) → <b>Do ekranu początkowego</b> → <b>Dodaj</b>.</li><li>Uruchamiaj KalkuGraf ikoną z ekranu początkowego: działa na pełnym ekranie i offline.</li></ol>
 <p><b>Zapisz PDF</b> otwiera arkusz udostępniania: wybierz „Zachowaj w Plikach”, iCloud Drive, Mail albo inną aplikację. Wibracja klawiszy nie działa na iPhonie (iOS na to nie pozwala). Python wymaga iOS 16.4 lub nowszego.</p>
@@ -223,7 +223,7 @@ en:`<h2>User guide</h2>
 <ul><li>Language: automatic (same as the phone) or one of 77 languages, including right-to-left scripts. Languages other than Polish and English translate the main interface; other texts appear in English.</li>
 <li>The app checks for updates every 12 hours. <b>Check for updates</b> checks now. When “New version available” appears, tap <b>Update</b>.</li></ul></details>
 <details><summary>Installing on Android</summary>
-<ol><li>Open the app's address in Chrome (e.g. your GitHub Pages site).</li><li>Menu ⋮ → <b>Install app</b> (or “Add to Home screen”).</li><li>The KalkuGraf icon appears on the home screen. The app works offline.</li></ol></details>
+<ol><li>Open the app's address in Chrome (e.g. your GitHub Pages site).</li><li>Menu ⋮ → <b>Install app</b> (or “Add to Home screen”).</li><li>The KalkuGraf icon appears on the home screen. The app works offline.</li></ol><p>Download the ready <b>KalkuGraf.apk</b> from the <i>Releases</i> tab of the AmatorCode/KalkuGraf repository on GitHub. The APK checks for updates itself and opens the download of the new file.</p><p><b>From version 1.5.3 the APK has a new signing key.</b> If you have APK 1.5.2 or older, back up your data (Report tab → Backup), uninstall it, install the new file and restore your data (Report → Restore from file).</p></details>
 <details><summary>Installing on iPhone and iPad</summary>
 <ol><li>Open the app's address in <b>Safari</b>.</li><li>Tap <b>Share</b> → <b>Add to Home Screen</b> → <b>Add</b>.</li><li>Start KalkuGraf from the home-screen icon: full screen and offline.</li></ol>
 <p><b>Save PDF</b> opens the share sheet: choose “Save to Files”, iCloud Drive, Mail or another app. Key vibration is not available on iPhone. Python needs iOS 16.4 or later. Make a <b>Backup</b> in the Report tab from time to time.</p></details>

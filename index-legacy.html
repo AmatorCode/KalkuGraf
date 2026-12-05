@@ -682,7 +682,7 @@ var __values = (this && this.__values) || function(o) {
     var _this = this;
     {
         'use strict';
-        var APP_VERSION_1 = '1.5.2';
+        var APP_VERSION_1 = '1.5.3';
         var $_1 = function (s, r) {
             if (r === void 0) { r = document; }
             return r.querySelector(s);
@@ -3906,28 +3906,27 @@ var __values = (this && this.__values) || function(o) {
                 return (p[i] || 0) - (q[i] || 0);
         } return 0; };
         var swReg_1 = null;
+        var UPD_APK = false;
+        var UPD_REMOTE_1 = 'https://amatorcode.github.io/KalkuGraf/version.json', UPD_APK_URL_1 = 'https://github.com/AmatorCode/KalkuGraf/releases/latest/download/KalkuGraf.apk';
         function checkUpdate(manual) {
             return __awaiter(this, void 0, void 0, function () {
-                var msg, r, j, e_19;
+                var msg, apk, r, j, e_19;
                 return __generator(this, function (_a) {
                     switch (_a.label) {
                         case 0:
                             msg = function (t) { $_1('#s-updmsg').textContent = t; if (manual)
                                 toast(t, 3000); };
-                            if (AB_1) {
-                                if (manual)
-                                    msg('Wersja ' + APP_VERSION_1 + '. Nowszą wersję zainstalujesz, otwierając nowszy plik KalkuGraf.apk – dane zostaną zachowane.');
-                                return [2];
-                            }
-                            if (!/^https?:/.test(location.protocol)) {
+                            apk = !!AB_1 && !/^https?:/.test(location.protocol);
+                            if (!apk && !/^https?:/.test(location.protocol)) {
                                 if (manual)
                                     msg('Aktualizacje działają, gdy aplikacja jest otwarta z adresu www (np. GitHub Pages) – zobacz instrukcję.');
                                 return [2];
                             }
+                            UPD_APK = apk;
                             _a.label = 1;
                         case 1:
                             _a.trys.push([1, 4, , 5]);
-                            return [4, fetch('version.json?ts=' + Date.now(), { cache: 'no-store' })];
+                            return [4, fetch((apk ? UPD_REMOTE_1 : 'version.json') + '?ts=' + Date.now(), { cache: 'no-store' })];
                         case 2:
                             r = _a.sent();
                             return [4, r.json()];
@@ -3946,7 +3945,7 @@ var __values = (this && this.__values) || function(o) {
                         case 4:
                             e_19 = _a.sent();
                             if (manual)
-                                msg('Nie udało się sprawdzić – brak internetu lub plik version.json niedostępny.');
+                                msg(UPD_APK ? 'Nie udało się sprawdzić – brak internetu.' : 'Nie udało się sprawdzić – brak internetu lub plik version.json niedostępny.');
                             return [3, 5];
                         case 5: return [2];
                     }
@@ -3957,6 +3956,10 @@ var __values = (this && this.__values) || function(o) {
             return __awaiter(this, void 0, void 0, function () { var w_1, e_20; return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0:
+                        if (UPD_APK) {
+                            openExt(UPD_APK_URL_1);
+                            return [2];
+                        }
                         $_1('#upd-b').textContent = 'Aktualizuję…';
                         _a.label = 1;
                     case 1:

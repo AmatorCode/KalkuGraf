@@ -55,7 +55,13 @@ Nie trzeba niczego kompilować – każde wydanie jest budowane automatycznie pr
 3. Gdy telefon zapyta, zezwól na *instalowanie nieznanych aplikacji* z przeglądarki lub menedżera plików.
 4. Dotknij **Zainstaluj**. Wymagany Android 10 lub nowszy.
 
-Aktualizacja: pobierz nowszy APK z [Releases](https://github.com/AmatorCode/KalkuGraf/releases) i zainstaluj go na poprzednim – dane zostają.
+Aktualizacja: aplikacja sama informuje o nowej wersji (*Ustawienia → Sprawdź aktualizacje*) i otwiera pobieranie
+nowego APK; instalujesz go na poprzednim – dane zostają.
+
+> **Zmiana klucza podpisu (wersja 1.5.3).** Jeśli masz APK w wersji 1.5.2 lub starszej, odinstaluj ją i zainstaluj
+> nowy plik – stary nie przyjmie aktualizacji podpisanej nowym kluczem. Prawdziwy KalkuGraf ma certyfikat
+> `CN=KalkuGraf, O=AmatorCode, C=PL` o odcisku SHA-256:
+> `D5:56:47:CB:57:8F:DF:43:59:DB:ED:6D:82:73:2B:F8:9C:A0:23:1E:72:61:4F:D6:62:A2:E5:1B:CB:2B:C0:A3`
 </details>
 
 <details><summary><b>iPhone i iPad</b></summary>

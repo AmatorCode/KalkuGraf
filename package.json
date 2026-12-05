@@ -1,6 +1,6 @@
 {
   "name": "kalkugraf",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "private": true,
   "description": "Graficzny kalkulator naukowy – PWA bez reklam (Android, iPhone, iPad, Chromebook)",
   "license": "MIT",
