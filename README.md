@@ -2,6 +2,7 @@
 
 [![Budowanie APK](https://github.com/AmatorCode/KalkuGraf/actions/workflows/build.yml/badge.svg)](https://github.com/AmatorCode/KalkuGraf/actions/workflows/build.yml)
 [![Najnowsze wydanie](https://img.shields.io/github/v/release/AmatorCode/KalkuGraf?label=wydanie)](https://github.com/AmatorCode/KalkuGraf/releases/latest)
+[![Pobrania](https://img.shields.io/github/downloads/AmatorCode/KalkuGraf/total?label=pobrania)](https://github.com/AmatorCode/KalkuGraf/releases)
 ![platformy](https://img.shields.io/badge/platformy-Android%20%7C%20iPhone%20%7C%20iPad%20%7C%20ChromeOS%20%7C%20WWW-green)
 ![licencja](https://img.shields.io/badge/licencja-MIT-lightgrey)
 ![reklamy](https://img.shields.io/badge/reklamy-brak-brightgreen)
