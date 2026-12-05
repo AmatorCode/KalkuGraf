@@ -82,6 +82,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Biblioteka cryptography (podpis v3)
+        run: pip install cryptography
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -123,6 +126,19 @@ jobs:
           python3 tools/check.py build/KalkuGraf.apk
           jarsigner -verify build/KalkuGraf.apk | grep -q "jar verified"
           rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Rotacja klucza (wydania)
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release)
+        run: |
+          # Wydanie musi być podpisane nowym kluczem z poświadczeniem starego – inaczej telefony z poprzednią wersją
+          # nie przyjmą aktualizacji.
+          python3 tools/apksig_v3.py verify build/KalkuGraf.apk "$OLD_CERT_SHA256"
+        env:
+          OLD_CERT_SHA256: 2A:05:CD:B3:C3:85:1D:A1:92:14:37:38:2F:CC:C0:F5:A6:59:8C:51:C5:AA:20:82:D0:00:73:DD:4E:41:41:DB
+
+      - name: Podpis v3
+        if: ${{ !(startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release)) }}
+        run: python3 tools/apksig_v3.py verify build/KalkuGraf.apk
 
       - name: Paczka wersji WWW
         run: |

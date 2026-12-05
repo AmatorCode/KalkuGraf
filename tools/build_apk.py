@@ -275,7 +275,7 @@ def arsc():
 ARSC = arsc()
 
 # ---------------- pakowanie i podpis ----------------
-ASSETS = ['index.html', 'polyfills.js', 'compat.css', 'lib.js', 'i18n.js', 'help.js', 'pyworker-src.js', 'manifest.webmanifest', 'version.json', 'icon-192.png']
+ASSETS = ['index.html', 'polyfills.js', 'compat.css', 'logo-amatorcode.png', 'lib.js', 'i18n.js', 'help.js', 'pyworker-src.js', 'manifest.webmanifest', 'version.json', 'icon-192.png']
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 tmp = OUT + '.unsigned'
 with zipfile.ZipFile(tmp, 'w') as z:
@@ -295,6 +295,20 @@ if not os.path.exists(KS):
 shutil.copy(tmp, OUT); os.remove(tmp)
 subprocess.run(['jarsigner', '-keystore', KS, '-storepass', KS_PASS, '-sigalg', 'SHA256withRSA', '-digestalg', 'SHA-256',
                 '-sigfile', 'CERT', OUT, 'kalkugraf'], check=True, capture_output=True)
+# Podpis v3 (Android 9+). Gdy klucz jest końcem rodowodu tools/signing-lineage.bin, APK zawiera dowód rotacji
+# klucza – telefony z wersją podpisaną poprzednim kluczem przyjmą tę wersję jako zwykłą aktualizację.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import apksig_v3
+_key, _cert = apksig_v3.load_jks(KS, KS_PASS)
+_lin_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'signing-lineage.bin')
+_lin = open(_lin_path, 'rb').read() if os.path.exists(_lin_path) else None
+if _lin and apksig_v3.read_lineage(_lin)[-1][0] != _cert:
+    print('UWAGA: klucz nie jest końcem rodowodu – podpis v3 bez rotacji (to nie jest klucz wydania)')
+    _lin = None
+_apk = open(OUT, 'rb').read()
+open(OUT, 'wb').write(apksig_v3.sign_v3(_apk, _key, _cert, _lin))
+apksig_v3.verify_v3(open(OUT, 'rb').read())
+print('podpis v1 + v3' + (' z rotacją klucza' if _lin else ''))
 if os.environ.get('KALKUGRAF_DUMP'):  # pliki pośrednie dla tools/apk/check.py
     open(OUT.replace('.apk', '-classes.dex'), 'wb').write(DEX)
     open(OUT.replace('.apk', '-AndroidManifest.xml'), 'wb').write(MANIFEST)

@@ -1,4 +1,4 @@
 {
-  "version": "1.5.3",
-  "notes": "Nowy klucz podpisu APK – jeśli masz KalkuGraf z pliku APK w wersji 1.5.2 lub starszej, odinstaluj go i zainstaluj nowy z GitHub Releases. Wersja APK sama sprawdza teraz aktualizacje."
+  "version": "1.5.4",
+  "notes": "Nowy klucz podpisu APK z poświadczeniem zmiany klucza – aktualizacja instaluje się na poprzedniej wersji bez utraty danych. Wsparcie projektu na górze zakładki Pomoc."
 }

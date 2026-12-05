@@ -21,5 +21,7 @@ Odpowiedź postaramy się dać w ciągu 7 dni.
 - W APK `WebView` ładuje wyłącznie lokalne pliki z `assets`; mostek JS udostępnia tylko zapis pliku i kopiowanie.
 - Klucz podpisu APK nie jest częścią repozytorium – jest przechowywany wyłącznie jako zaszyfrowany sekret GitHub Actions.
   Oficjalne pliki APK są publikowane wyłącznie w zakładce *Releases*.
-- Certyfikat oficjalnych APK od wersji 1.5.3: `CN=KalkuGraf, O=AmatorCode, C=PL`, odcisk SHA-256
+- Certyfikat oficjalnych APK od wersji 1.5.4: `CN=KalkuGraf, O=AmatorCode, C=PL`, odcisk SHA-256
   `D5:56:47:CB:57:8F:DF:43:59:DB:ED:6D:82:73:2B:F8:9C:A0:23:1E:72:61:4F:D6:62:A2:E5:1B:CB:2B:C0:A3`. APK z innym certyfikatem nie pochodzi z tego projektu.
+- Od wersji 1.5.4 APK ma podpis v3 z rotacją klucza: poprzedni certyfikat (SHA-256 `2A:05:CD:B3:…:41:41:DB`) poświadcza nowy,
+  bez prawa do wycofania (*rollback*) – po aktualizacji telefon nie przyjmie już APK podpisanego tylko starym kluczem.

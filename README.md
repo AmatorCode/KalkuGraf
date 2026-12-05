@@ -58,8 +58,9 @@ Nie trzeba niczego kompilować – każde wydanie jest budowane automatycznie pr
 Aktualizacja: aplikacja sama informuje o nowej wersji (*Ustawienia → Sprawdź aktualizacje*) i otwiera pobieranie
 nowego APK; instalujesz go na poprzednim – dane zostają.
 
-> **Zmiana klucza podpisu (wersja 1.5.3).** Jeśli masz APK w wersji 1.5.2 lub starszej, odinstaluj ją i zainstaluj
-> nowy plik – stary nie przyjmie aktualizacji podpisanej nowym kluczem. Prawdziwy KalkuGraf ma certyfikat
+> **Nowy klucz podpisu (od wersji 1.5.4).** APK zawiera poświadczenie zmiany klucza (APK Signature Scheme v3,
+> *proof-of-rotation*) podpisane poprzednim kluczem, więc nowa wersja instaluje się na starszej jak zwykła
+> aktualizacja – bez odinstalowywania i bez utraty danych (Android 10+). Prawdziwy KalkuGraf ma certyfikat
 > `CN=KalkuGraf, O=AmatorCode, C=PL` o odcisku SHA-256:
 > `D5:56:47:CB:57:8F:DF:43:59:DB:ED:6D:82:73:2B:F8:9C:A0:23:1E:72:61:4F:D6:62:A2:E5:1B:CB:2B:C0:A3`
 </details>
@@ -178,6 +179,8 @@ KalkuGraf/
     ├── lib-a.js, lib-b.js  # źródła biblioteki funkcji → łączone w lib.js
     ├── build_legacy.mjs    # tworzy wersję zgodną (TypeScript → ES5, kontrola parserem acorn)
     ├── build_apk.py        # buduje APK bez Android SDK (DEX, binarny manifest, resources.arsc, podpis)
+    ├── apksig_v3.py        # podpis APK Signature Scheme v3 z rotacją klucza + weryfikator
+    ├── signing-lineage.bin # publiczny rodowód kluczy: stary certyfikat → nowy (bez kluczy prywatnych)
     ├── dexasm.py           # minimalny asembler plików DEX (kod Javy opakowujący WebView)
     ├── check.py            # niezależny dekoder APK do weryfikacji wyniku
     ├── pyshim.py           # moduły turtle / matplotlib.pyplot / kandinsky / casioplot / ion / ti_plotlib

@@ -30,3 +30,6 @@
 .nfg .mini .mh>*+*{margin-left:4px}
 .nfg .mini .mb>*+*{margin-top:6px}
 .mini .mg{grid-gap:5px}
+.nfg .donate-box>*{margin:0 16px 16px 0}
+.donate-box dl{grid-gap:4px 12px}
+.nfg .donate-box .db-act>*+*{margin-left:14px}

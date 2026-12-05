@@ -246,6 +246,18 @@ body.inpip .mini .mb{flex:1}body.inpip .mini .mg{flex:1}
 .seg[data-a11=cb]{display:grid;grid-template-columns:1fr 1fr}
 html.a11-thick .k{border-width:2px}
 html.a11-focus :focus-visible{outline:3px solid var(--acc)!important;outline-offset:2px}
+/* ramka wsparcia w Pomocy */
+.donate-box{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:4px 0 18px;padding:18px;border:2px solid var(--acc);border-radius:18px;background:var(--panel);box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.donate-box .db-main{flex:1 1 260px;min-width:0}
+.donate-box h2{margin:0 0 6px;font-size:20px}
+.donate-box p{margin:0 0 10px}
+.donate-box dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.donate-box dt{color:var(--ink2);font-weight:600}.donate-box dd{margin:0;overflow-wrap:anywhere}
+.donate-box .db-act{display:flex;align-items:center;gap:14px;flex:0 0 auto;margin-left:auto}
+.donate-box .db-btn{min-height:64px;padding:14px 22px;border:0;border-radius:14px;background:#0070ba;color:#fff;font:700 18px system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(0,112,186,.35)}
+.donate-box .db-btn:hover,.donate-box .db-btn:focus-visible{background:#005ea6}
+.donate-box .db-logo{width:96px;height:96px;border-radius:16px;background:#fff;padding:6px;box-sizing:border-box;border:1px solid var(--line);flex:0 0 auto}
+@media (max-width:420px){.donate-box .db-act{width:100%;margin-left:0}.donate-box .db-btn{flex:1}.donate-box .db-logo{width:80px;height:80px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -554,11 +566,6 @@ html.a11-focus :focus-visible{outline:3px solid var(--acc)!important;outline-off
   <label>Powiadom, gdy program Python skończy w tle</label><div class="seg" data-a11="notif"><button data-v="0">Wyłączone</button><button data-v="1">Włączone</button></div>
   <p class="hint">Programy Pythona liczą dalej, gdy zminimalizujesz aplikację lub przełączysz się na inną. Po zakończeniu dostaniesz powiadomienie, a ikona aplikacji – plakietkę. Wszystkie dane zapisują się automatycznie przy wyjściu.</p>
  </div>
- <div class="card" id="s-donate">
-  <h3 style="margin-top:0">Wesprzyj projekt ☕</h3>
-  <p class="hint">KalkuGraf jest darmowy, bez reklam i na otwartej licencji MIT – tak zostanie. Jeśli aplikacja Ci pomaga, możesz dobrowolnie wesprzeć jej rozwój dowolną kwotą przez PayPal. Wszystkie funkcje działają tak samo bez wpłaty.</p>
-  <div class="btns"><button class="btn sm pri" id="s-pp">Wesprzyj przez PayPal</button></div>
- </div>
  <div class="card">
   <h3 style="margin-top:0">Aplikacja</h3>
   <table class="kv"><tr><td>Wersja</td><td id="s-ver"></td></tr><tr><td>Reklamy</td><td>brak</td></tr><tr><td>Dane</td><td>tylko na tym urządzeniu</td></tr><tr><td>Tryb</td><td id="s-mode"></td></tr></table>
@@ -682,7 +689,7 @@ var __values = (this && this.__values) || function(o) {
     var _this = this;
     {
         'use strict';
-        var APP_VERSION_1 = '1.5.3';
+        var APP_VERSION_1 = '1.5.4';
         var $_1 = function (s, r) {
             if (r === void 0) { r = document; }
             return r.querySelector(s);
@@ -5367,8 +5374,7 @@ var __values = (this && this.__values) || function(o) {
         }
         else
             location.href = u; }
-        $_1('#s-pp').onclick = function () { return openExt(DONATE_URL_1); };
-        document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-donate]'); if (a) {
+        document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-donate]'); if (a) {
             e.preventDefault();
             openExt(DONATE_URL_1);
         } });
@@ -5661,7 +5667,13 @@ var __values = (this && this.__values) || function(o) {
             go('calc');
             ins(ins_);
         });
-        function helpRender() { var H = window.HELP || {}; $_1('#help-body').innerHTML = (LANG_1 === 'pl' ? H.pl : H.en) || H.en || ''; }
+        function donateBox() {
+            var pl = LANG_1 === 'pl', L = pl ? { t: 'Wesprzyj KalkuGraf ☕', p: 'KalkuGraf jest darmowy, bez reklam i na otwartej licencji MIT – i tak zostanie. Jeśli aplikacja Ci pomaga, możesz dobrowolnie wesprzeć jej rozwój dowolną kwotą. Wpłata niczego nie odblokowuje – wszystko działa tak samo dla każdego.', b: 'Wesprzyj przez PayPal', k: 'Dane do wpłaty', a: 'Autor' } : { t: 'Support KalkuGraf ☕', p: 'KalkuGraf is free, ad-free and open source under the MIT licence – and it will stay that way. If the app helps you, you can voluntarily support its development with any amount. Donating unlocks nothing – everything works the same for everyone.', b: 'Donate via PayPal', k: 'Donation details', a: 'Author' };
+            return '<section class="donate-box"><div class="db-main"><h2>' + L.t + '</h2><p>' + L.p + '</p>' +
+                '<dl><dt>' + L.k + '</dt><dd>PayPal: <a href="' + DONATE_URL_1 + '" data-donate>paypal.me/pwrp543</a></dd><dt>' + L.a + '</dt><dd>AmatorCode</dd></dl></div>' +
+                '<div class="db-act"><button type="button" class="db-btn" data-donate>' + L.b + '</button><img class="db-logo" src="logo-amatorcode.png" alt="AmatorCode" width="96" height="96"></div></section>';
+        }
+        function helpRender() { var H = window.HELP || {}; $_1('#help-body').innerHTML = donateBox() + ((LANG_1 === 'pl' ? H.pl : H.en) || H.en || ''); }
         var PYEX_1 = window.PYEX || [];
         var PY_1 = { w: null, ready: false, busy: false, gfx: [], shown: 0, raf: 0, hi: -1 };
         function pyFiles() {
