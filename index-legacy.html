@@ -569,6 +569,8 @@ html.a11-focus :focus-visible{outline:3px solid var(--acc)!important;outline-off
  <div class="card">
   <h3 style="margin-top:0">Aplikacja</h3>
   <table class="kv"><tr><td>Wersja</td><td id="s-ver"></td></tr><tr><td>Reklamy</td><td>brak</td></tr><tr><td>Dane</td><td>tylko na tym urządzeniu</td></tr><tr><td>Tryb</td><td id="s-mode"></td></tr></table>
+  <label>Anonimowe liczniki otwarć i instalacji</label><div class="seg" data-a11="stats"><button data-v="1">Włączone</button><button data-v="0">Wyłączone</button></div>
+  <p class="hint">Aplikacja wysyła tylko informację „otwarto aplikację” lub „zainstalowano aplikację” do licznika GoatCounter – bez ciasteczek, bez danych osobowych i bez Twoich obliczeń. Liczby są publiczne w README projektu na GitHubie. Ustawienie „Do Not Track” w przeglądarce też wyłącza liczniki.</p>
   <div class="btns"><button class="btn pri" id="s-upd">Sprawdź aktualizacje</button><button class="btn" id="s-inst" hidden>Zainstaluj aplikację</button><button class="btn" id="s-reset">Przywróć ustawienia</button></div>
   <p class="hint" id="s-updmsg"></p>
  </div>
@@ -689,7 +691,7 @@ var __values = (this && this.__values) || function(o) {
     var _this = this;
     {
         'use strict';
-        var APP_VERSION_1 = '1.5.4';
+        var APP_VERSION_1 = '1.5.5';
         var $_1 = function (s, r) {
             if (r === void 0) { r = document; }
             return r.querySelector(s);
@@ -3887,9 +3889,9 @@ var __values = (this && this.__values) || function(o) {
             exprChanged(); uRender(); cRender(); gDraw(); }
         $_1('#s-reset').onclick = function () { Object.assign(S_1, { angle: 'deg', prec: 12, fmt: 'auto', fixd: 4, dec: '.', grp: '0', theme: 'auto', vib: '1', skin: 'classic', layout: 'std' }); applyLayout(); save(); syncSet(); refreshAll(); toast('Przywrócono ustawienia'); };
         $_1('#s-ver').textContent = APP_VERSION_1;
-        var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-        $_1('#s-mode').textContent = AB_1 ? 'aplikacja Android (APK)' : standalone ? 'zainstalowana' : (/^https?:/.test(location.protocol) ? 'w przeglądarce' : 'plik lokalny');
-        if (IOS_1 && !standalone) {
+        var standalone_1 = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+        $_1('#s-mode').textContent = AB_1 ? 'aplikacja Android (APK)' : standalone_1 ? 'zainstalowana' : (/^https?:/.test(location.protocol) ? 'w przeglądarce' : 'plik lokalny');
+        if (IOS_1 && !standalone_1) {
             $_1('#s-updmsg').textContent = T(/iPad/.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && !/iPhone|iPod/.test(navigator.userAgent) ? 'Instalacja na iPadzie: w Safari dotknij Udostępnij (kwadrat ze strzałką, u góry) → Do ekranu początkowego.' : 'Instalacja na iPhonie: w Safari dotknij Udostępnij → Do ekranu początkowego.');
         }
         var instEv_1 = null;
@@ -4867,8 +4869,8 @@ var __values = (this && this.__values) || function(o) {
             document.addEventListener('fullscreenchange', function () { fb_1.textContent = document.fullscreenElement ? '⤡' : '⤢'; setTimeout(function () { gDraw(); g3Draw(); }, 120); });
         }
         if (CROS) {
-            $_1('#s-mode').textContent = AB_1 ? T('aplikacja Android (APK)') : standalone ? T('Chromebook – aplikacja') : T('Chromebook – przeglądarka');
-            if (!standalone && !AB_1 && /^https?:/.test(location.protocol))
+            $_1('#s-mode').textContent = AB_1 ? T('aplikacja Android (APK)') : standalone_1 ? T('Chromebook – aplikacja') : T('Chromebook – przeglądarka');
+            if (!standalone_1 && !AB_1 && /^https?:/.test(location.protocol))
                 $_1('#s-updmsg').textContent = T('Instalacja na Chromebooku: menu Chrome ⋮ → Przesyłaj, zapisuj i udostępniaj → Zainstaluj stronę jako aplikację.');
         }
         addEventListener('keydown', function (e) {
@@ -4929,7 +4931,7 @@ var __values = (this && this.__values) || function(o) {
                 }
             }
         });
-        var A11DEF = { cb: '0', zoom: '1', thick: '0', focus: '0', notif: '0' };
+        var A11DEF = { cb: '0', zoom: '1', thick: '0', focus: '0', notif: '0', stats: '1' };
         S_1.a11 = Object.assign({}, A11DEF, S_1.a11 || {});
         S_1.mini = Object.assign({ on: 0, bub: 0, x: -1, y: -1 }, S_1.mini || {});
         var CBPAL_1 = { rg: ['#0072B2', '#E69F00', '#009E73', '#CC79A7', '#D55E00', '#56B4E9', '#F0E442', '#999999'],
@@ -5378,6 +5380,28 @@ var __values = (this && this.__values) || function(o) {
             e.preventDefault();
             openExt(DONATE_URL_1);
         } });
+        var GC_URL_1 = 'https://kalkugraf.goatcounter.com/count';
+        function gcOn() { return S_1.a11.stats === '1' && navigator.doNotTrack !== '1' && window.doNotTrack !== '1' && !navigator.webdriver && !/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname); }
+        function gcHit(p) { if (!gcOn())
+            return; try {
+            var i = new Image();
+            i.referrerPolicy = 'no-referrer';
+            i.src = GC_URL_1 + '?p=' + encodeURIComponent(p) + '&t=KalkuGraf&rnd=' + Math.random().toString(36).slice(2);
+        }
+        catch (e) { } }
+        function gcInstall() { try {
+            if (localStorage.getItem('kalkugraf-inst'))
+                return;
+            if (!gcOn())
+                return;
+            localStorage.setItem('kalkugraf-inst', '1');
+        }
+        catch (e) {
+            return;
+        } gcHit('/instalacja'); }
+        addEventListener('appinstalled', gcInstall);
+        setTimeout(function () { gcHit('/otwarcie'); if (AB_1 || standalone_1)
+            gcInstall(); }, 2500);
         var RE_L_1 = (function () { try {
             return new RegExp('\\p{L}', 'u');
         }

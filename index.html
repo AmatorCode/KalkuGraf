@@ -571,6 +571,8 @@ html.a11-focus :focus-visible{outline:3px solid var(--acc)!important;outline-off
  <div class="card">
   <h3 style="margin-top:0">Aplikacja</h3>
   <table class="kv"><tr><td>Wersja</td><td id="s-ver"></td></tr><tr><td>Reklamy</td><td>brak</td></tr><tr><td>Dane</td><td>tylko na tym urządzeniu</td></tr><tr><td>Tryb</td><td id="s-mode"></td></tr></table>
+  <label>Anonimowe liczniki otwarć i instalacji</label><div class="seg" data-a11="stats"><button data-v="1">Włączone</button><button data-v="0">Wyłączone</button></div>
+  <p class="hint">Aplikacja wysyła tylko informację „otwarto aplikację” lub „zainstalowano aplikację” do licznika GoatCounter – bez ciasteczek, bez danych osobowych i bez Twoich obliczeń. Liczby są publiczne w README projektu na GitHubie. Ustawienie „Do Not Track” w przeglądarce też wyłącza liczniki.</p>
   <div class="btns"><button class="btn pri" id="s-upd">Sprawdź aktualizacje</button><button class="btn" id="s-inst" hidden>Zainstaluj aplikację</button><button class="btn" id="s-reset">Przywróć ustawienia</button></div>
   <p class="hint" id="s-updmsg"></p>
  </div>
@@ -589,7 +591,7 @@ html.a11-focus :focus-visible{outline:3px solid var(--acc)!important;outline-off
 <script>
 {
 'use strict';
-const APP_VERSION='1.5.4';
+const APP_VERSION='1.5.5';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -1523,7 +1525,7 @@ addEventListener('keydown',e=>{
   else{const v=S.g,dx=(v.xmax-v.xmin)/10,dy=(v.ymax-v.ymin)/10,k={ArrowLeft:()=>setView(v.xmin-dx,v.xmax-dx,v.ymin,v.ymax),ArrowRight:()=>setView(v.xmin+dx,v.xmax+dx,v.ymin,v.ymax),ArrowUp:()=>setView(v.xmin,v.xmax,v.ymin+dy,v.ymax+dy),ArrowDown:()=>setView(v.xmin,v.xmax,v.ymin-dy,v.ymax-dy),'+':()=>zoom(1/1.25),'-':()=>zoom(1.25)}[e.key];if(k){e.preventDefault();k()}}}});
 
 /* ================= DOSTĘPNOŚĆ, OKNO, MINI, PRACA W TLE (patch6) ================= */
-const A11DEF={cb:'0',zoom:'1',thick:'0',focus:'0',notif:'0'};
+const A11DEF={cb:'0',zoom:'1',thick:'0',focus:'0',notif:'0',stats:'1'};
 S.a11=Object.assign({},A11DEF,S.a11||{});S.mini=Object.assign({on:0,bub:0,x:-1,y:-1},S.mini||{});
 const CBPAL={rg:['#0072B2','#E69F00','#009E73','#CC79A7','#D55E00','#56B4E9','#F0E442','#999999'],
  by:['#D81B60','#00A3A3','#E8452C','#2E7D32','#AD1457','#00796B','#FF7043','#9E9E9E']};
@@ -1635,6 +1637,15 @@ A11READY=true;applyA11();if(S.mini.on)setTimeout(()=>miniShow(1),0);
 const DONATE_URL='https://paypal.me/pwrp543';
 function openExt(u){if(AB){location.href=u;return}const w=window.open(u,'_blank');if(w){try{w.opener=null}catch(e){}}else location.href=u}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-donate]');if(a){e.preventDefault();openExt(DONATE_URL)}});
+/* --- anonimowe liczniki otwarć i instalacji (GoatCounter: bez ciasteczek i danych osobowych) ---
+   Wysyłana jest tylko nazwa zdarzenia: /otwarcie (każde uruchomienie) albo /instalacja (raz na urządzenie).
+   Wyłączenie: Ustawienia → Anonimowe liczniki albo „Do Not Track” w przeglądarce. */
+const GC_URL='https://kalkugraf.goatcounter.com/count';
+function gcOn(){return S.a11.stats==='1'&&navigator.doNotTrack!=='1'&&window.doNotTrack!=='1'&&!navigator.webdriver&&!/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)}
+function gcHit(p){if(!gcOn())return;try{const i=new Image();i.referrerPolicy='no-referrer';i.src=GC_URL+'?p='+encodeURIComponent(p)+'&t=KalkuGraf&rnd='+Math.random().toString(36).slice(2)}catch(e){}}
+function gcInstall(){try{if(localStorage.getItem('kalkugraf-inst'))return;if(!gcOn())return;localStorage.setItem('kalkugraf-inst','1')}catch(e){return}gcHit('/instalacja')}
+addEventListener('appinstalled',gcInstall);
+setTimeout(()=>{gcHit('/otwarcie');if(AB||standalone)gcInstall()},2500);
 /* ================= JĘZYKI ================= */
 /* \p{L} działa od Safari 11.1 – starsze dostają przybliżony zakres liter */
 const RE_L=(()=>{try{return new RegExp('\\p{L}','u')}catch(e){return /[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u0531-\u058F\u05D0-\u05EA\u0620-\u064A\u0900-\u0DFF\u0E00-\u0EFF\u10A0-\u10FF\u1200-\u137F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/}})(),RE_NL=(()=>{try{return new RegExp('^[^\\p{L}]*','u')}catch(e){return /^[^A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u0531-\u058F\u05D0-\u05EA\u0620-\u064A\u0900-\u0DFF\u0E00-\u0EFF\u10A0-\u10FF\u1200-\u137F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]*/}})();

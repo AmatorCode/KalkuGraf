@@ -142,7 +142,7 @@ pl:`<h2>Instrukcja obsługi</h2>
 <details><summary>Klawiatura fizyczna</summary>
 <p>Pisz wyrażenie bezpośrednio. <b>Enter</b> liczy wynik, <b>Esc</b> czyści, strzałki przesuwają kursor. W edytorze Pythona <b>Tab</b> wstawia 4 spacje.</p></details>
 <details><summary>Prywatność</summary>
-<p>Aplikacja nie ma reklam ani śledzenia. Historia, skrypty i ustawienia są zapisane tylko w pamięci przeglądarki na tym urządzeniu. Dane opuszczają telefon tylko wtedy, gdy sam je udostępnisz.</p></details>`,
+<p>Aplikacja nie ma reklam i nie śledzi użytkowników. Historia, skrypty i ustawienia są zapisane tylko w pamięci przeglądarki na tym urządzeniu. Dane opuszczają telefon tylko wtedy, gdy sam je udostępnisz.</p><p><b>Anonimowe liczniki.</b> Przy uruchomieniu aplikacja wysyła do licznika GoatCounter tylko informację „otwarto aplikację”, a raz na urządzenie „zainstalowano aplikację”. Bez ciasteczek, bez danych osobowych i bez treści obliczeń – łączne liczby są publiczne w README projektu. Wyłączysz to w <i>Ustawienia → Anonimowe liczniki</i> (lub opcją „Do Not Track” przeglądarki).</p></details>`,
 en:`<h2>User guide</h2>
 <p>Graphing Calculator combines a scientific calculator, graphs, Python and over 4,000 functions. No ads; your data stays on your device. Tap a section header to expand it.</p>
 <details open><summary>Getting started</summary>
@@ -234,7 +234,7 @@ en:`<h2>User guide</h2>
 <li><b>Multitasking:</b> the app adapts to Split View, Slide Over and Stage Manager windows – phone layout in a narrow window, extra panel in a wide one.</li>
 <li><b>Keyboard:</b> shortcuts use <span class="kbd">Option ⌥</span> instead of Alt (e.g. ⌥1…⌥0 tabs, ⌥M mini calculator). Trackpad and Apple Pencil work on graphs like a finger.</li>
 <li>If the compatible version opens when it should not, add <code>?modern</code> to the address.</li></ul></details>
-<details><summary>Privacy</summary><p>No ads or tracking. History, scripts and settings are stored only in this device's browser storage. Data leaves the phone only when you share it yourself.</p></details>`};
+<details><summary>Privacy</summary><p>No ads and no tracking of users. History, scripts and settings are stored only in this device's browser storage. Data leaves the phone only when you share it yourself.</p><p><b>Anonymous counters.</b> On start the app sends GoatCounter only “app opened”, and once per device “app installed”. No cookies, no personal data and no calculation content – the totals are public in the project README. Turn it off in <i>Settings → Anonymous counters</i> (or with the browser's “Do Not Track”).</p></details>`};
 window.PYEX=[
 ['main.py',`# Hello! Run me with the Run button.
 import math

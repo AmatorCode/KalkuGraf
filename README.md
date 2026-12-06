@@ -3,13 +3,15 @@
 [![Budowanie APK](https://github.com/AmatorCode/KalkuGraf/actions/workflows/build.yml/badge.svg)](https://github.com/AmatorCode/KalkuGraf/actions/workflows/build.yml)
 [![Najnowsze wydanie](https://img.shields.io/github/v/release/AmatorCode/KalkuGraf?label=wydanie)](https://github.com/AmatorCode/KalkuGraf/releases/latest)
 [![Pobrania](https://img.shields.io/github/downloads/AmatorCode/KalkuGraf/total?label=pobrania)](https://github.com/AmatorCode/KalkuGraf/releases)
+[![Otwarcia](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fkalkugraf.goatcounter.com%2Fcounter%2F%2Fotwarcie.json&query=%24.count&label=otwarcia&color=blue&cacheSeconds=3600)](#prywatność-i-uprawnienia)
+[![Instalacje](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fkalkugraf.goatcounter.com%2Fcounter%2F%2Finstalacja.json&query=%24.count&label=instalacje&color=brightgreen&cacheSeconds=3600)](#prywatność-i-uprawnienia)
 ![platformy](https://img.shields.io/badge/platformy-Android%20%7C%20iPhone%20%7C%20iPad%20%7C%20ChromeOS%20%7C%20WWW-green)
 ![licencja](https://img.shields.io/badge/licencja-MIT-lightgrey)
 ![reklamy](https://img.shields.io/badge/reklamy-brak-brightgreen)
 [![Wesprzyj](https://img.shields.io/badge/wesprzyj-PayPal-00457C?logo=paypal)](https://paypal.me/pwrp543)
 
 Darmowy, otwarty kalkulator naukowy z wykresami 2D/3D, Pythonem, macierzami, statystyką i raportami PDF.
-Bez reklam, bez śledzenia, bez kont. Działa offline jako aplikacja PWA (Android, iPhone, iPad, Chromebook, komputer)
+Bez reklam, bez kont, bez śledzenia użytkowników (tylko anonimowe liczniki otwarć i instalacji). Działa offline jako aplikacja PWA (Android, iPhone, iPad, Chromebook, komputer)
 oraz jako plik APK na Androida.
 
 > **English summary:** KalkuGraf is a free, ad-free scientific graphing calculator written as a Progressive Web App
@@ -260,8 +262,12 @@ kluczem wydania). W pull requestach z forków sekrety nie są dostępne – to z
 
 ## Prywatność i uprawnienia
 
-- Brak reklam, analityki, kont i serwerów – wszystkie dane zostają w pamięci urządzenia (`localStorage`).
-- Połączenia sieciowe: tylko pobranie `version.json` (sprawdzanie aktualizacji, z tego samego adresu co aplikacja)
+- Brak reklam, kont i własnych serwerów – wszystkie dane zostają w pamięci urządzenia (`localStorage`).
+- **Anonimowe liczniki** (odznaki *otwarcia* i *instalacje* u góry): przy uruchomieniu aplikacja wysyła do
+  [GoatCounter](https://www.goatcounter.com) wyłącznie zdarzenie `/otwarcie`, a raz na urządzenie `/instalacja`.
+  Bez ciasteczek, bez danych osobowych, bez treści obliczeń. Wyłączenie: *Ustawienia → Anonimowe liczniki*
+  albo „Do Not Track” w przeglądarce. Kod: funkcje `gcHit`/`gcInstall` w `index.html`.
+- Pozostałe połączenia sieciowe: tylko pobranie `version.json` (sprawdzanie aktualizacji, z tego samego adresu co aplikacja)
   i jednorazowe pobranie Pyodide z `cdn.jsdelivr.net` przy pierwszym uruchomieniu Pythona.
 - Pliki trafiają do chmury tylko wtedy, gdy użytkownik sam wybierze „Udostępnij”.
 - Uprawnienia APK: `INTERNET` (Pyodide, aktualizacje) i `VIBRATE` (wibracja klawiszy).

@@ -4,6 +4,12 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), numer
 
 ## [Unreleased]
 
+## [1.5.5] – 2026-12-06
+### Dodane
+- Anonimowe liczniki otwarć i instalacji (GoatCounter): wysyłane jest tylko zdarzenie `/otwarcie` przy uruchomieniu
+  i `/instalacja` raz na urządzenie – bez ciasteczek i danych osobowych. Do wyłączenia w *Ustawienia → Anonimowe
+  liczniki* lub opcją „Do Not Track”. Łączne liczby jako odznaki w README.
+
 ## [1.5.4] – 2026-12-05
 ### Bezpieczeństwo
 - Rotacja klucza podpisu APK (APK Signature Scheme v3 z *proof-of-rotation*): nowy klucz jest poświadczony starym,

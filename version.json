@@ -1,4 +1,4 @@
 {
-  "version": "1.5.4",
-  "notes": "Nowy klucz podpisu APK z poświadczeniem zmiany klucza – aktualizacja instaluje się na poprzedniej wersji bez utraty danych. Wsparcie projektu na górze zakładki Pomoc."
+  "version": "1.5.5",
+  "notes": "Anonimowe liczniki otwarć i instalacji (bez ciasteczek i danych osobowych, do wyłączenia w Ustawieniach)."
 }
